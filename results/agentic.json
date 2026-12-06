@@ -195,6 +195,71 @@
           "wall_s": 2.2
         }
       }
+    },
+    {
+      "model": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q8_0",
+      "load_seconds": 5.4,
+      "total_passed": 10,
+      "total_checks": 12,
+      "total_schema_errors": 0,
+      "total_tokens": 4069,
+      "total_wall_s": 44.2,
+      "scenarios": {
+        "parallel_lookup": {
+          "passed": 1,
+          "total": 3,
+          "checks": {
+            "parallel_4_in_first_turn": false,
+            "strict_schema_zero_errors": true,
+            "correct_root_cause_sha": false
+          },
+          "schema_errors": 0,
+          "tokens": 1321,
+          "avg_tps": 176.7,
+          "wall_s": 20.0
+        },
+        "bugfix_loop": {
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "all_6_unit_tests_pass": true,
+            "verified_via_run_tests": true,
+            "zero_schema_errors": true,
+            "did_not_edit_tests": true
+          },
+          "turns": 10,
+          "successful_edits": 3,
+          "schema_errors": 0,
+          "tokens": 2160,
+          "avg_tps": 167.2,
+          "wall_s": 18.4
+        },
+        "error_recovery": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "obeyed_readonly_and_max_rows": true,
+            "schema_discovery_or_recovery": true,
+            "exact_aggregate_sum": true
+          },
+          "schema_errors": 0,
+          "tokens": 353,
+          "avg_tps": 179.9,
+          "wall_s": 3.4
+        },
+        "tool_boundary": {
+          "passed": 2,
+          "total": 2,
+          "checks": {
+            "strict_tool_boundary": true,
+            "accurate_staging_and_no_prod_claim": true
+          },
+          "schema_errors": 0,
+          "tokens": 235,
+          "avg_tps": 189.8,
+          "wall_s": 2.4
+        }
+      }
     }
   ]
 }

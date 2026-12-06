@@ -140,6 +140,55 @@
           "code_lines": 0
         }
       }
+    },
+    {
+      "model": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q8_0",
+      "enable_thinking": null,
+      "load_seconds": 5.1,
+      "total_passed": 8,
+      "total_tests": 32,
+      "total_tokens": 45036,
+      "total_wall_s": 298.9,
+      "avg_decode_tps": 158.5,
+      "tasks": {
+        "intervals": {
+          "passed": 0,
+          "total": 10,
+          "failures": [
+            "compile/load error: KeyError: 'schedule_intervals'"
+          ],
+          "finish_reason": "length",
+          "decode_n": 20480,
+          "decode_tps": 158.1,
+          "wall_s": 137.2,
+          "reasoning_chars": 69483,
+          "code_lines": 0
+        },
+        "expr_eval": {
+          "passed": 0,
+          "total": 14,
+          "failures": [
+            "compile/load error: KeyError: 'evaluate'"
+          ],
+          "finish_reason": "length",
+          "decode_n": 20480,
+          "decode_tps": 150.2,
+          "wall_s": 136.9,
+          "reasoning_chars": 72950,
+          "code_lines": 0
+        },
+        "async_pool": {
+          "passed": 8,
+          "total": 8,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 4076,
+          "decode_tps": 167.3,
+          "wall_s": 24.8,
+          "reasoning_chars": 14867,
+          "code_lines": 58
+        }
+      }
     }
   ]
 }

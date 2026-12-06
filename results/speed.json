@@ -42,6 +42,20 @@
       "vram_used_mib": 32151,
       "vram_total_mib": 32607,
       "placement": "100% VRAM (dense 27B + dflash-Q4_0 n=7, q8_0 draft KV)"
+    },
+    {
+      "model": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q8_0",
+      "load_seconds": 5.5,
+      "decode_cold_tps": 90.5,
+      "decode_warm1_tps": 207.6,
+      "decode_warm2_tps": 223.4,
+      "decode_warm_tps": 223.4,
+      "mtp_acceptance_pct": 80.1,
+      "prefill_tokens": 5606,
+      "prefill_tps": 3956.5,
+      "vram_used_mib": 31503,
+      "vram_total_mib": 32607,
+      "placement": "GPU+RAM (cmoe + 24G cache + cpu-share=1.0, -t 8, MTP n=2)"
     }
   ]
 }

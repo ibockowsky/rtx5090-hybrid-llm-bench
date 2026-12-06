@@ -229,6 +229,82 @@
           "needles_total": 3
         }
       ]
+    },
+    {
+      "model": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q8_0",
+      "load_seconds": 5.5,
+      "total_needles_passed": 12,
+      "total_needles": 12,
+      "tiers": [
+        {
+          "target_k": 8,
+          "prompt_tokens": 7549,
+          "prefill_s": 13.78,
+          "prefill_tps": 547.9,
+          "decode_tokens": 1264,
+          "decode_tps": 170.4,
+          "mtp_acceptance_pct": 86.4,
+          "wall_s": 21.2,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        },
+        {
+          "target_k": 32,
+          "prompt_tokens": 30954,
+          "prefill_s": 7.36,
+          "prefill_tps": 4207.9,
+          "decode_tokens": 1514,
+          "decode_tps": 196.0,
+          "mtp_acceptance_pct": 90.9,
+          "wall_s": 15.3,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        },
+        {
+          "target_k": 64,
+          "prompt_tokens": 61963,
+          "prefill_s": 14.9,
+          "prefill_tps": 4159.3,
+          "decode_tokens": 1129,
+          "decode_tps": 175.4,
+          "mtp_acceptance_pct": 89.6,
+          "wall_s": 21.6,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        },
+        {
+          "target_k": 110,
+          "prompt_tokens": 106549,
+          "prefill_s": 32.89,
+          "prefill_tps": 3239.6,
+          "decode_tokens": 731,
+          "decode_tps": 172.5,
+          "mtp_acceptance_pct": 88.3,
+          "wall_s": 37.7,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        }
+      ]
     }
   ]
 }
