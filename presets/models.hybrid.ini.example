@@ -1,0 +1,55 @@
+version = 1
+
+# llama.cpp router preset templates for Hybrid GPU + System RAM benchmarking.
+# Start the router with `--models-max 1` so switching models never over-allocates VRAM:
+#   llama serve --host 127.0.0.1 --port 9931 --models-max 1 --models-preset presets/models.hybrid.ini
+
+# ---------------------------------------------------------------------------
+# Profile A: Hybrid GPU+RAM Sparse MoE (model size > VRAM, fits in VRAM + RAM)
+# Example: 45-70 GB MoE GGUF on a 32 GB GPU + 64 GB DDR5 RAM
+# ---------------------------------------------------------------------------
+[hybrid-moe-example]
+model = /path/to/models/Model-MoE-Q8_0/model-00001-of-00003.gguf
+mmproj = /path/to/models/shared/mmproj-BF16.gguf
+spec-draft-model = /path/to/models/shared/mtp-Q8_0.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 2
+spec-draft-n-ubatch = 512
+batch-size = 8192
+ubatch-size = 2048
+load-mode = mmap
+lazy-mode = on
+# Offload large per-layer / n-gram token embeddings to CPU RAM (if architecture uses them)
+override-tensor = per_layer_token_embd=CPU
+# Place MoE experts in host RAM and dynamically cache hot experts on the GPU
+cpu-moe = true
+moe-cache-mib = 20480
+# Tune via sweep or scripts/moe-cache-tune.py (on dual-CCD Ryzen 9 9950X3D, threads=8 + cpu-share=1.0 peaked at +7.6% warm decode)
+threads = 8
+moe-cache-cpu-share = 1.0
+n-gpu-layers = 99
+flash-attn = on
+ctx-size = 131072
+cache-type-k = q8_0
+cache-type-v = q8_0
+jinja = true
+reasoning = on
+reasoning-preserve = true
+parallel = 1
+
+# ---------------------------------------------------------------------------
+# Profile B: 100% VRAM Fit (dense 24B-32B or compact MoE <= ~26 GB on 32 GB GPU)
+# ---------------------------------------------------------------------------
+[vram-fit-example]
+model = /path/to/models/Model-27B-UD-Q6_K_XL.gguf
+batch-size = 8192
+ubatch-size = 2048
+n-gpu-layers = 99
+flash-attn = on
+ctx-size = 131072
+cache-type-k = q8_0
+cache-type-v = q8_0
+jinja = true
+reasoning = on
+reasoning-preserve = true
+parallel = 1
