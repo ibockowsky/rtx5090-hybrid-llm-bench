@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310">
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+  .track { fill: #21262d; }
+  .title { fill: #f0f6fc; font: 600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .sub { fill: #8b949e; font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .lbl { fill: #e6edf3; font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .val { fill: #f0f6fc; font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .note { fill: #8b949e; font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .foot { fill: #8b949e; font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+</style>
+<rect class="bg" width="880" height="310" rx="12" />
+<rect class="card" x="24" y="24" width="832" height="230" rx="10" />
+<text class="title" x="44" y="54">Isolated Coding Benchmark (32 Executable Unit Tests)</text>
+<text class="sub" x="44" y="72">intervals (10) · AST-verified expr_eval (14) · async_pool (8) · cache_prompt=false</text>
+<text class="lbl" x="44" y="104">Qwen4-35B-A3B:Q8_0 [think=ON]</text>
+<text class="val" x="836" y="104" text-anchor="end">32/32 (100.0%)</text>
+<rect class="track" x="44" y="112" width="792" height="11" rx="5.5" />
+<rect fill="#22c55e" x="44" y="112" width="792.0" height="11" rx="5.5" />
+<text class="note" x="44" y="140">intervals 10/10 · expr_eval 14/14 · async_pool 8/8 · 24,017 tok · 192.8s @ 133.0 t/s</text>
+<text class="lbl" x="44" y="178">Inkling-2-Mini:UD-Q8_K_XL</text>
+<text class="val" x="836" y="178" text-anchor="end">18/32 (56.2%)</text>
+<rect class="track" x="44" y="186" width="792" height="11" rx="5.5" />
+<rect fill="#f59e0b" x="44" y="186" width="445.5" height="11" rx="5.5" />
+<text class="note" x="44" y="214">intervals 10/10 · expr_eval 0/14 · async_pool 8/8 · 34,436 tok · 274.0s @ 125.6 t/s</text>
+<text class="foot" x="24" y="296">RTX 5090 32 GB · Ryzen 9 9950X3D (16C) · 64 GB DDR5-6000 · llama.cpp b12970</text>
+</svg>

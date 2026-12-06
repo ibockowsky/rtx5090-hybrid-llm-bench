@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="296" viewBox="0 0 880 296">
+<style>
+  .bg { fill: #0d1117; }
+  .card { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+  .track { fill: #21262d; }
+  .title { fill: #f0f6fc; font: 600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .sub { fill: #8b949e; font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .lbl { fill: #e6edf3; font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .val { fill: #f0f6fc; font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .note { fill: #8b949e; font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .foot { fill: #8b949e; font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+</style>
+<rect class="bg" width="880" height="296" rx="12" />
+<rect class="card" x="24" y="24" width="406" height="212" rx="10" />
+<text class="title" x="42" y="52">Decode Speed (Warm Cache)</text>
+<text class="sub" x="42" y="70">512-token code generation</text>
+<text class="lbl" x="42" y="100">Qwen4-35B-A3B:Q8_0</text>
+<text class="val" x="412" y="100" text-anchor="end">146.4 t/s</text>
+<rect class="track" x="42" y="108" width="370" height="10" rx="5" />
+<rect fill="#22c55e" x="42" y="108" width="295.5" height="10" rx="5" />
+<text class="note" x="42" y="134">cold 77.1 t/s · load 5.9s · VRAM 30.3/31.8 GiB</text>
+<text class="lbl" x="42" y="166">Inkling-2-Mini:UD-Q8_K_XL</text>
+<text class="val" x="412" y="166" text-anchor="end">183.3 t/s</text>
+<rect class="track" x="42" y="174" width="370" height="10" rx="5" />
+<rect fill="#38bdf8" x="42" y="174" width="370.0" height="10" rx="5" />
+<text class="note" x="42" y="200">cold 101.2 t/s · load 10.1s · VRAM 29.2/31.8 GiB</text>
+<rect class="card" x="450" y="24" width="406" height="212" rx="10" />
+<text class="title" x="468" y="52">Prompt Prefill Speed</text>
+<text class="sub" x="468" y="70">5.5K-token TypeScript prompt</text>
+<text class="lbl" x="468" y="100">Qwen4-35B-A3B:Q8_0</text>
+<text class="val" x="838" y="100" text-anchor="end">1,656 t/s</text>
+<rect class="track" x="468" y="108" width="370" height="10" rx="5" />
+<rect fill="#22c55e" x="468" y="108" width="120.3" height="10" rx="5" />
+<text class="note" x="468" y="134">~3.35s (5,552 tok) · draft 62.7%</text>
+<text class="lbl" x="468" y="166">Inkling-2-Mini:UD-Q8_K_XL</text>
+<text class="val" x="838" y="166" text-anchor="end">5,091 t/s</text>
+<rect class="track" x="468" y="174" width="370" height="10" rx="5" />
+<rect fill="#38bdf8" x="468" y="174" width="370.0" height="10" rx="5" />
+<text class="note" x="468" y="200">~1.16s (5,917 tok) · draft 59.0%</text>
+<text class="foot" x="24" y="282">RTX 5090 32 GB · Ryzen 9 9950X3D (16C) · 64 GB DDR5-6000 · llama.cpp b12970</text>
+</svg>

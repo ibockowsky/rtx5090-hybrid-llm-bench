@@ -1,0 +1,33 @@
+{
+  "hardware": "RTX 5090 32 GB \u00b7 Ryzen 9 9950X3D (16C) \u00b7 64 GB DDR5-6000 \u00b7 llama.cpp b12970",
+  "results": [
+    {
+      "model": "ggml-org/Qwen4-35B-A3B-GGUF:Q8_0",
+      "load_seconds": 5.9,
+      "decode_cold_tps": 77.1,
+      "decode_warm1_tps": 142.9,
+      "decode_warm2_tps": 146.4,
+      "decode_warm_tps": 146.4,
+      "mtp_acceptance_pct": 62.7,
+      "prefill_tokens": 5552,
+      "prefill_tps": 1655.6,
+      "vram_used_mib": 31007,
+      "vram_total_mib": 32607,
+      "placement": "GPU+RAM (cmoe + 20G cache + cpu-share=1.0, -t 8, MTP n=2)"
+    },
+    {
+      "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL",
+      "load_seconds": 10.1,
+      "decode_cold_tps": 101.2,
+      "decode_warm1_tps": 125.2,
+      "decode_warm2_tps": 183.3,
+      "decode_warm_tps": 183.3,
+      "mtp_acceptance_pct": 59.0,
+      "prefill_tokens": 5917,
+      "prefill_tps": 5090.7,
+      "vram_used_mib": 29851,
+      "vram_total_mib": 32607,
+      "placement": "100% VRAM (dspark n=5, q8_0 draft KV, ubatch=512)"
+    }
+  ]
+}
