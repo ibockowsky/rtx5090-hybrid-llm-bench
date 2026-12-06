@@ -153,6 +153,82 @@
           "needles_total": 3
         }
       ]
+    },
+    {
+      "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_XL",
+      "load_seconds": 10.5,
+      "total_needles_passed": 12,
+      "total_needles": 12,
+      "tiers": [
+        {
+          "target_k": 8,
+          "prompt_tokens": 8206,
+          "prefill_s": 2.57,
+          "prefill_tps": 3192.0,
+          "decode_tokens": 339,
+          "decode_tps": 219.2,
+          "mtp_acceptance_pct": 64.9,
+          "wall_s": 4.2,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        },
+        {
+          "target_k": 32,
+          "prompt_tokens": 33711,
+          "prefill_s": 10.2,
+          "prefill_tps": 3306.4,
+          "decode_tokens": 288,
+          "decode_tps": 194.5,
+          "mtp_acceptance_pct": 58.9,
+          "wall_s": 11.8,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        },
+        {
+          "target_k": 64,
+          "prompt_tokens": 67500,
+          "prefill_s": 23.09,
+          "prefill_tps": 2923.9,
+          "decode_tokens": 514,
+          "decode_tps": 193.7,
+          "mtp_acceptance_pct": 70.0,
+          "wall_s": 26.1,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        },
+        {
+          "target_k": 110,
+          "prompt_tokens": 116086,
+          "prefill_s": 61.99,
+          "prefill_tps": 1872.7,
+          "decode_tokens": 323,
+          "decode_tps": 122.7,
+          "mtp_acceptance_pct": 57.6,
+          "wall_s": 65.3,
+          "finish_reason": "stop",
+          "json_valid": true,
+          "early_ok": true,
+          "mid_ok": true,
+          "late_ok": true,
+          "needles_passed": 3,
+          "needles_total": 3
+        }
+      ]
     }
   ]
 }

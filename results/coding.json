@@ -93,6 +93,53 @@
           "code_lines": 63
         }
       }
+    },
+    {
+      "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_XL",
+      "enable_thinking": null,
+      "load_seconds": 10.6,
+      "total_passed": 10,
+      "total_tests": 32,
+      "total_tokens": 56866,
+      "total_wall_s": 464.9,
+      "avg_decode_tps": 122.9,
+      "tasks": {
+        "intervals": {
+          "passed": 10,
+          "total": 10,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 15906,
+          "decode_tps": 119.3,
+          "wall_s": 133.9,
+          "code_lines": 40
+        },
+        "expr_eval": {
+          "passed": 0,
+          "total": 14,
+          "failures": [
+            "hit 20480 token cap"
+          ],
+          "finish_reason": "length",
+          "decode_n": 20480,
+          "decode_tps": 130.0,
+          "wall_s": 158.7,
+          "code_lines": 0
+        },
+        "async_pool": {
+          "passed": 0,
+          "total": 8,
+          "failures": [
+            "compile/load error: KeyError: 'run_tasks'"
+          ],
+          "finish_reason": "length",
+          "decode_n": 20480,
+          "decode_tps": 119.3,
+          "wall_s": 172.3,
+          "reasoning_chars": 89560,
+          "code_lines": 0
+        }
+      }
     }
   ]
 }

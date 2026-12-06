@@ -28,6 +28,20 @@
       "vram_used_mib": 29851,
       "vram_total_mib": 32607,
       "placement": "100% VRAM (dspark n=5, q8_0 draft KV, ubatch=512)"
+    },
+    {
+      "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_XL",
+      "load_seconds": 10.8,
+      "decode_cold_tps": 110.4,
+      "decode_warm1_tps": 113.2,
+      "decode_warm2_tps": 96.2,
+      "decode_warm_tps": 113.2,
+      "mtp_acceptance_pct": 22.1,
+      "prefill_tokens": 5582,
+      "prefill_tps": 3426.6,
+      "vram_used_mib": 32151,
+      "vram_total_mib": 32607,
+      "placement": "100% VRAM (dense 27B + dflash-Q4_0 n=7, q8_0 draft KV)"
     }
   ]
 }

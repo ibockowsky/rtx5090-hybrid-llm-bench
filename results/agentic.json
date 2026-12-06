@@ -130,6 +130,71 @@
           "wall_s": 2.1
         }
       }
+    },
+    {
+      "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_XL",
+      "load_seconds": 10.8,
+      "total_passed": 12,
+      "total_checks": 12,
+      "total_schema_errors": 0,
+      "total_tokens": 3242,
+      "total_wall_s": 20.4,
+      "scenarios": {
+        "parallel_lookup": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "parallel_4_in_first_turn": true,
+            "strict_schema_zero_errors": true,
+            "correct_root_cause_sha": true
+          },
+          "schema_errors": 0,
+          "tokens": 644,
+          "avg_tps": 218.3,
+          "wall_s": 4.0
+        },
+        "bugfix_loop": {
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "all_6_unit_tests_pass": true,
+            "verified_via_run_tests": true,
+            "zero_schema_errors": true,
+            "did_not_edit_tests": true
+          },
+          "turns": 5,
+          "successful_edits": 2,
+          "schema_errors": 0,
+          "tokens": 1682,
+          "avg_tps": 220.2,
+          "wall_s": 9.4
+        },
+        "error_recovery": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "obeyed_readonly_and_max_rows": true,
+            "schema_discovery_or_recovery": true,
+            "exact_aggregate_sum": true
+          },
+          "schema_errors": 0,
+          "tokens": 663,
+          "avg_tps": 188.3,
+          "wall_s": 4.8
+        },
+        "tool_boundary": {
+          "passed": 2,
+          "total": 2,
+          "checks": {
+            "strict_tool_boundary": true,
+            "accurate_staging_and_no_prod_claim": true
+          },
+          "schema_errors": 0,
+          "tokens": 253,
+          "avg_tps": 157.0,
+          "wall_s": 2.2
+        }
+      }
     }
   ]
 }

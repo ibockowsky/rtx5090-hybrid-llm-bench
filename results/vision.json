@@ -177,6 +177,94 @@
           "wall_s": 4.4
         }
       }
+    },
+    {
+      "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_XL",
+      "load_seconds": 10.4,
+      "total_passed": 16,
+      "total_checks": 16,
+      "total_decode_tokens": 2602,
+      "total_wall_s": 17.5,
+      "avg_prefill_s": 0.53,
+      "avg_decode_tps": 192.2,
+      "tasks": {
+        "terminal_ocr": {
+          "fixture": "01_terminal_stacktrace.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "file_and_line": true,
+            "function_name": true,
+            "ledger_id": true,
+            "test_counts": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 585,
+          "prefill_s": 0.79,
+          "prefill_tps": 741.5,
+          "decode_tokens": 329,
+          "decode_tps": 211.5,
+          "mtp_acceptance_pct": 57.8,
+          "wall_s": 2.4
+        },
+        "dashboard_chart": {
+          "fixture": "02_metrics_dashboard.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "error_budget_pct": true,
+            "spike_day": true,
+            "spike_value_ms": true,
+            "delta_thu_minus_mon": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 581,
+          "prefill_s": 0.44,
+          "prefill_tps": 1316.9,
+          "decode_tokens": 276,
+          "decode_tps": 199.1,
+          "mtp_acceptance_pct": 51.2,
+          "wall_s": 1.9
+        },
+        "ui_defects": {
+          "fixture": "03_ui_layout_defects.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "overlapping_badge": true,
+            "clipped_button": true,
+            "misaligned_button": true,
+            "enterprise_price": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 584,
+          "prefill_s": 0.44,
+          "prefill_tps": 1337.8,
+          "decode_tokens": 1232,
+          "decode_tps": 153.2,
+          "mtp_acceptance_pct": 35.7,
+          "wall_s": 8.7
+        },
+        "arch_topology": {
+          "fixture": "04_architecture_diagram.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "edge_to_order_port": true,
+            "order_retries": true,
+            "timeout_target": true,
+            "client_to_replica_hops": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 581,
+          "prefill_s": 0.44,
+          "prefill_tps": 1322.5,
+          "decode_tokens": 765,
+          "decode_tps": 204.8,
+          "mtp_acceptance_pct": 53.1,
+          "wall_s": 4.5
+        }
+      }
     }
   ]
 }
