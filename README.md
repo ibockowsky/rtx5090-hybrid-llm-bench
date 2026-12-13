@@ -57,12 +57,56 @@ Key finding: **a 190 MB `OS-Software Heretic-v3` LoRA applied to stock `ggml-org
 
 ---
 
+## Custom `llama.cpp` Blackwell Turbo Build (6 Open Upstream PRs on `sm_120a`)
+
+Custom native Windows `sm_120a` (CUDA 13.4, AVX-512) build on [`ibockowsky/llama.cpp@ibockowsky/blackwell-qwen4-turbo`](https://github.com/ibockowsky/llama.cpp/tree/ibockowsky/blackwell-qwen4-turbo) integrating 6 open upstream PRs on top of `upstream/master` (`06e5baa97`): `#33695` (Qwen4 DFlash2), `#33912` (Qwen4 FP8 KV cache), `#33537` (DFlash reserve buffer bloat fix, saving ~600 MiB VRAM), `#33976` (Qwen4 PLE/engram hot-row RAM cache), `#34173` (NVIDIA `MUL_MAT_ID` for MoE cache), and `#34310` (CUDA pipelined quantized MoE MMQ). Raw data: [`results/llama_turbo_6pr.json`](results/llama_turbo_6pr.json).
+
+![llama.cpp Blackwell Turbo 6-PR Build](charts/llama_turbo_6pr.svg)
+
+| Configuration (`Qwen4-35B-A3B Q8_0`, RTX 5090) | Warm Decode | 116K Prefill | 116K Decode | Coding (32) | Context (12) | Agentic (12) |
+|---|---:|---:|---:|---:|---:|---:|
+| `b13219` Stock `Q8_0` + MTP (`Q8 KV`, `20G` MoE) | 140.1 t/s | 2,125 t/s | ~140 t/s | **32/32** (193 s) | **12/12** | **12/12** (36.9 s) |
+| `b13219` `Heretic-v3` `Q8_0` + MTP (`Q8 KV`, `20G` MoE) | 129.9 t/s | 1,942 t/s | 132.0 t/s | **32/32** (90.9 s) | **12/12** | **12/12** (37.6 s) |
+| **Turbo 6-PR Stock `Q8_0` + DFlash2 (`FP8 KV`, `22G` MoE)** | **192.1 t/s** *(+37.1%)* | — | — | — | — | — |
+| **Turbo 6-PR `Heretic-v3` + DFlash2 (`FP8 KV`, `22G` MoE)** | **178.0 t/s** *(+37.0%)* | **2,227 t/s** *(64K: 2,306)* | **161.2 t/s** *(32K: 172.2)* | 25/32 (144.7 s)* | **12/12** | — |
+| **Turbo 6-PR `Heretic-v3` + DFlash2 (`Q8 KV`, `21G` MoE)** | **175.6 t/s** *(LCB peak **256.4**)* | **2,243 t/s** *(+15.5%)* | **155.0 t/s** *(+17.4%)* | **32/32 (86.4 s)** | **12/12** | **12/12 (33.4 s)** |
+
+- **DFlash2 (`#33695`) + `Heretic-v3` LoRA:** LoRA preserves full DFlash2 acceptance (`43.8%` vs `43.4%` stock; up to `50.0%` at 32K context, ~4.07 tok/step), pushing real LiveCodeBench decode to **197.8 t/s avg / 256.4 t/s peak** on full `Q8_0`.
+- **VRAM headroom turns into MoE cache speed:** freeing ~2 GiB via `#33912` + `#33537` and raising `moe-cache-mib` from `20480` to `22528` cut step latency from `25.7 ms` to `22.8 ms` (**+12.4%** at identical `43.8%` acceptance).
+- **Uncalibrated FP8 KV caveat (`#33912`):** checkpoints without calibrated KV scales log `storing K/V unscaled (clipped)` — `12/12` 116K needle retrieval holds at `161–172 t/s`, but coding dropped from `32/32` to `25/32`. **`Q8_0 KV` + `21 GiB` MoE cache + DFlash2** is the lossless daily driver (`32/32` coding, `12/12` context, `12/12` agentic, 100% uncensored).
+
+---
+
+## Unsaturated Public Coding Benchmarks: LiveCodeBench v6 & Aider Polyglot
+
+Because our 3-task 32-test coding suite saturates at `32/32` for both `GPTQ-NVFP4` and `Q8_0`, we evaluated our two strongest setups across **54 unsaturated public coding problems**:
+- **LiveCodeBench v6** (`livecodebench/code_generation_lite:test6.jsonl`, post-2025 AtCoder + LeetCode): stratified **30 problems** (`6 Easy`, `12 Medium`, `12 Hard`), graded against all public + hidden `private_test_cases` (30–60 tests per problem; raw data: [`results/livecodebench_v6.json`](results/livecodebench_v6.json)).
+- **Aider Polyglot** (`Aider-AI/polyglot-benchmark`): stratified **24 zero-dependency exercises** (`8 Python`, `8 Go`, `8 Rust`) using strict `SEARCH/REPLACE` edit blocks + 2-turn compiler/test repair (`pytest`, `go test`, `cargo test`; raw data: [`results/aider_polyglot.json`](results/aider_polyglot.json)).
+
+![Public Coding Showdown: LiveCodeBench v6 & Aider Polyglot](charts/public_coding_bench.svg)
+
+| Suite & Sampling | Setup | Overall Score | Breakdown | Trunc / Fmt Miss | Avg Decode | Wall Time |
+|---|---|---:|---|---:|---:|---:|
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `GPTQ-NVFP4`** | **19/30 (63.3%)** | E 6/6 · M 9/12 · H 4/12 | **0 trunc** | **693.9 t/s** | **6.7 min** |
+| **LiveCodeBench v6** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `GPTQ-NVFP4`** | **17/30 (56.7%)** | E 6/6 · M 8/12 · H 3/12 | **0 trunc** | **747.2 t/s** *(peak 1,169)* | **3.4 min** |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo 6-PR` `Q8_0+Heretic-v3` | 14/30 (46.7%) | E 5/6 · M 8/12 · H 1/12 | 10 trunc *(70.0% cond.)* | 179.5 t/s | 22.0 min |
+| **LiveCodeBench v6** (`t=0.0`, `8K`) | `llama.cpp Turbo 6-PR` `Q8_0+Heretic-v3` | 14/30 (46.7%) | E 6/6 · M 6/12 · H 2/12 | 13 trunc *(82.4% cond.)* | 197.8 t/s *(peak 256.4)* | 12.3 min |
+| **Aider Polyglot** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `GPTQ-NVFP4`** | **10/24 (41.7%)** *(p@1: 4/24)* | Py 5/8 · Go 3/8 · Rs 2/8 | 12 fmt miss | **721.2 t/s** | **7.0 min** |
+| **Aider Polyglot** (`t=0.6`, `16K`) | `Basalt v0.7.3` `GPTQ-NVFP4` | 6/24 (25.0%) *(p@1: 4/24)* | Py 4/8 · Go 1/8 · Rs 1/8 | 14 fmt miss | 610.2 t/s | 11.6 min |
+| **Aider Polyglot** (`t=0.6`, `16K`) | `llama.cpp Turbo 6-PR` `Q8_0+Heretic-v3` | 6/24 (25.0%) *(p@1: **5/24**)* | Py 4/8 · Go 2/8 · Rs 0/8 | 18 fmt miss | 162.4 t/s | 35.0 min |
+
+Key takeaways from the 54-task public suite:
+1. **Thinking-budget discipline beats raw bit-width on hard reasoning:** `Basalt v0.7.3` (`GPTQ-NVFP4`) had **zero** length truncations (`0/30`), hitting **`63.3%`** on LiveCodeBench v6 in `6.7 min`. Unbudgeted `llama.cpp` (`Q8_0 + Heretic-v3`) spiraled past `16,384` tokens inside `<think>` on `10/12` Hard problems — yet on problems where it *did* close `</think>`, its conditional pass rate was **`70.0%–82.4%`**, confirming strong `Q8_0` reasoning that needs `--reasoning-budget` in `llama.cpp`.
+2. **Sampling is workload-dependent:** algorithmic reasoning (`LiveCodeBench v6`) jumped **`+6.6 pp`** (`56.7% → 63.3%`) with `t=0.6, top_p=0.95, presence_penalty=0.5, max_tokens=16384`, whereas strict `SEARCH/REPLACE` diff editing (`Aider Polyglot`) performed dramatically better with **deterministic `t=0.0` + tighter `8K` budget (`41.7%` vs `25.0%`)**.
+
+---
+
 ## Repository Layout
 
 - [`REPORT.md`](REPORT.md) — auto-generated full per-task report across all suites
-- [`results/`](results/) — raw normalized JSON outputs (`speed.json`, `coding.json`, `context.json`, `agentic.json`, `vision.json`, `terminal_bench.json`, `refusal.json`)
-- [`charts/`](charts/) — auto-generated SVG comparison charts
-- [`benchmarks/`](benchmarks/) — zero-dependency Python 3.10+ suite runners (supports both `llama.cpp` router and non-router OpenAI servers like `Basalt`, `vLLM`, and `SGLang`)
+- [`results/`](results/) — raw normalized JSON outputs (`speed.json`, `coding.json`, `context.json`, `agentic.json`, `vision.json`, `terminal_bench.json`, `refusal.json`, `llama_turbo_6pr.json`, `livecodebench_v6.json`, `aider_polyglot.json`)
+- [`charts/`](charts/) — auto-generated SVG comparison charts (`speed.svg`, `coding.svg`, `llama_turbo_6pr.svg`, `public_coding_bench.svg`)
+- [`benchmarks/`](benchmarks/) — zero-dependency Python 3.10+ suite runners including [`livecodebench.py`](benchmarks/livecodebench.py) and [`polyglot.py`](benchmarks/polyglot.py) (supports both `llama.cpp` router and non-router OpenAI servers like `Basalt`, `vLLM`, and `SGLang`)
 
 ## License
 
