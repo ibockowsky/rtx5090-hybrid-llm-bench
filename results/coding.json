@@ -189,6 +189,149 @@
           "code_lines": 58
         }
       }
+    },
+    {
+      "model": "sandpies/Qwen4-35B-A3B-Heretic-GPTQ-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "enable_thinking": null,
+      "load_seconds": 17.7,
+      "total_passed": 32,
+      "total_tests": 32,
+      "total_tokens": 29300,
+      "total_wall_s": 51.7,
+      "avg_decode_tps": 561.1,
+      "tasks": {
+        "intervals": {
+          "passed": 10,
+          "total": 10,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 4615,
+          "decode_tps": 564.6,
+          "wall_s": 8.5,
+          "reasoning_chars": 13822,
+          "code_lines": 119
+        },
+        "expr_eval": {
+          "passed": 14,
+          "total": 14,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 17385,
+          "decode_tps": 618.7,
+          "wall_s": 28.3,
+          "reasoning_chars": 48456,
+          "code_lines": 438
+        },
+        "async_pool": {
+          "passed": 8,
+          "total": 8,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 7300,
+          "decode_tps": 500.1,
+          "wall_s": 14.9,
+          "reasoning_chars": 27580,
+          "code_lines": 114
+        }
+      }
+    },
+    {
+      "model": "jesdga/Qwen4-35B-A3B-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "enable_thinking": null,
+      "load_seconds": 17.1,
+      "total_passed": 25,
+      "total_tests": 32,
+      "total_tokens": 24184,
+      "total_wall_s": 43.0,
+      "avg_decode_tps": 559.9,
+      "tasks": {
+        "intervals": {
+          "passed": 10,
+          "total": 10,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 5155,
+          "decode_tps": 555.8,
+          "wall_s": 9.5,
+          "reasoning_chars": 13942,
+          "code_lines": 115
+        },
+        "expr_eval": {
+          "passed": 7,
+          "total": 14,
+          "failures": [
+            "ternary_short_circuit_1: AttributeError: '_Parser' object has no attribute '_parse_expression'",
+            "ternary_short_circuit_2: AttributeError: '_Parser' object has no attribute '_parse_expression'",
+            "ternary_right_assoc: AttributeError: '_Parser' object has no attribute '_parse_expression'",
+            "let_shadowing: AttributeError: '_Parser' object has no attribute '_parse_expression'",
+            "let_in_ternary: AttributeError: '_Parser' object has no attribute '_parse_expression'",
+            "comparisons: AttributeError: '_Parser' object has no attribute '_parse_expression'",
+            "div_zero_taken: expected ZeroDivisionError, got AttributeError: '_Parser' object has no attribute '_parse_expression'"
+          ],
+          "finish_reason": "stop",
+          "decode_n": 13374,
+          "decode_tps": 595.4,
+          "wall_s": 22.7,
+          "reasoning_chars": 35197,
+          "code_lines": 375
+        },
+        "async_pool": {
+          "passed": 8,
+          "total": 8,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 5655,
+          "decode_tps": 528.4,
+          "wall_s": 10.8,
+          "reasoning_chars": 18625,
+          "code_lines": 160
+        }
+      }
+    },
+    {
+      "model": "ggml-org/Qwen4-35B-A3B-GGUF:Q8_0 + Heretic-v3 LoRA (llama.cpp b13219)",
+      "enable_thinking": null,
+      "load_seconds": 6.4,
+      "total_passed": 32,
+      "total_tests": 32,
+      "total_tokens": 11092,
+      "total_wall_s": 90.9,
+      "avg_decode_tps": 131.4,
+      "tasks": {
+        "intervals": {
+          "passed": 10,
+          "total": 10,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 2553,
+          "decode_tps": 119.6,
+          "wall_s": 27.9,
+          "reasoning_chars": 5701,
+          "code_lines": 106
+        },
+        "expr_eval": {
+          "passed": 14,
+          "total": 14,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 6844,
+          "decode_tps": 143.8,
+          "wall_s": 48.8,
+          "reasoning_chars": 13255,
+          "code_lines": 362
+        },
+        "async_pool": {
+          "passed": 8,
+          "total": 8,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 1695,
+          "decode_tps": 130.8,
+          "wall_s": 14.2,
+          "reasoning_chars": 3228,
+          "code_lines": 107
+        }
+      }
     }
   ]
 }

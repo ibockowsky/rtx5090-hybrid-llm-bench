@@ -56,6 +56,45 @@
       "vram_used_mib": 31503,
       "vram_total_mib": 32607,
       "placement": "GPU+RAM (cmoe + 24G cache + cpu-share=1.0, -t 8, MTP n=2)"
+    },
+    {
+      "model": "sandpies/Qwen4-35B-A3B-Heretic-GPTQ-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "load_seconds": 17.5,
+      "decode_cold_tps": 642.7,
+      "decode_warm1_tps": 757.0,
+      "decode_warm2_tps": 573.0,
+      "decode_warm_tps": 757.0,
+      "mtp_acceptance_pct": 85.2,
+      "prefill_tokens": 5552,
+      "prefill_tps": 32735.8,
+      "vram_used_mib": 23792,
+      "vram_total_mib": 32607
+    },
+    {
+      "model": "jesdga/Qwen4-35B-A3B-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "load_seconds": 16.9,
+      "decode_cold_tps": 643.7,
+      "decode_warm1_tps": 751.2,
+      "decode_warm2_tps": 643.9,
+      "decode_warm_tps": 751.2,
+      "mtp_acceptance_pct": 78.8,
+      "prefill_tokens": 5552,
+      "prefill_tps": 32582.2,
+      "vram_used_mib": 23194,
+      "vram_total_mib": 32607
+    },
+    {
+      "model": "ggml-org/Qwen4-35B-A3B-GGUF:Q8_0 + Heretic-v3 LoRA (llama.cpp b13219)",
+      "load_seconds": 6.2,
+      "decode_cold_tps": 70.4,
+      "decode_warm1_tps": 121.8,
+      "decode_warm2_tps": 129.9,
+      "decode_warm_tps": 129.9,
+      "mtp_acceptance_pct": 67.2,
+      "prefill_tokens": 5552,
+      "prefill_tps": 1491.9,
+      "vram_used_mib": 31578,
+      "vram_total_mib": 32607
     }
   ]
 }

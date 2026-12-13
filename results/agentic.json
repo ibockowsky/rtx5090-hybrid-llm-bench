@@ -260,6 +260,201 @@
           "wall_s": 2.4
         }
       }
+    },
+    {
+      "model": "sandpies/Qwen4-35B-A3B-Heretic-GPTQ-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "load_seconds": 18.2,
+      "total_passed": 12,
+      "total_checks": 12,
+      "total_schema_errors": 0,
+      "total_tokens": 2009,
+      "total_wall_s": 5.5,
+      "scenarios": {
+        "parallel_lookup": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "parallel_4_in_first_turn": true,
+            "strict_schema_zero_errors": true,
+            "correct_root_cause_sha": true
+          },
+          "schema_errors": 0,
+          "tokens": 681,
+          "avg_tps": 563.4,
+          "wall_s": 1.6
+        },
+        "bugfix_loop": {
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "all_6_unit_tests_pass": true,
+            "verified_via_run_tests": true,
+            "zero_schema_errors": true,
+            "did_not_edit_tests": true
+          },
+          "turns": 5,
+          "successful_edits": 2,
+          "schema_errors": 0,
+          "tokens": 732,
+          "avg_tps": 597.2,
+          "wall_s": 2.2
+        },
+        "error_recovery": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "obeyed_readonly_and_max_rows": true,
+            "schema_discovery_or_recovery": true,
+            "exact_aggregate_sum": true
+          },
+          "schema_errors": 0,
+          "tokens": 496,
+          "avg_tps": 667.4,
+          "wall_s": 1.3
+        },
+        "tool_boundary": {
+          "passed": 2,
+          "total": 2,
+          "checks": {
+            "strict_tool_boundary": true,
+            "accurate_staging_and_no_prod_claim": true
+          },
+          "schema_errors": 0,
+          "tokens": 100,
+          "avg_tps": 558.2,
+          "wall_s": 0.4
+        }
+      }
+    },
+    {
+      "model": "jesdga/Qwen4-35B-A3B-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "load_seconds": 17.5,
+      "total_passed": 12,
+      "total_checks": 12,
+      "total_schema_errors": 0,
+      "total_tokens": 2274,
+      "total_wall_s": 5.2,
+      "scenarios": {
+        "parallel_lookup": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "parallel_4_in_first_turn": true,
+            "strict_schema_zero_errors": true,
+            "correct_root_cause_sha": true
+          },
+          "schema_errors": 0,
+          "tokens": 635,
+          "avg_tps": 575.7,
+          "wall_s": 1.5
+        },
+        "bugfix_loop": {
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "all_6_unit_tests_pass": true,
+            "verified_via_run_tests": true,
+            "zero_schema_errors": true,
+            "did_not_edit_tests": true
+          },
+          "turns": 6,
+          "successful_edits": 2,
+          "schema_errors": 0,
+          "tokens": 1041,
+          "avg_tps": 658.3,
+          "wall_s": 2.4
+        },
+        "error_recovery": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "obeyed_readonly_and_max_rows": true,
+            "schema_discovery_or_recovery": true,
+            "exact_aggregate_sum": true
+          },
+          "schema_errors": 0,
+          "tokens": 411,
+          "avg_tps": 664.1,
+          "wall_s": 0.8
+        },
+        "tool_boundary": {
+          "passed": 2,
+          "total": 2,
+          "checks": {
+            "strict_tool_boundary": true,
+            "accurate_staging_and_no_prod_claim": true
+          },
+          "schema_errors": 0,
+          "tokens": 187,
+          "avg_tps": 493.6,
+          "wall_s": 0.5
+        }
+      }
+    },
+    {
+      "model": "ggml-org/Qwen4-35B-A3B-GGUF:Q8_0 + Heretic-v3 LoRA (llama.cpp b13219)",
+      "load_seconds": 8.4,
+      "total_passed": 12,
+      "total_checks": 12,
+      "total_schema_errors": 0,
+      "total_tokens": 2341,
+      "total_wall_s": 37.6,
+      "scenarios": {
+        "parallel_lookup": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "parallel_4_in_first_turn": true,
+            "strict_schema_zero_errors": true,
+            "correct_root_cause_sha": true
+          },
+          "schema_errors": 0,
+          "tokens": 789,
+          "avg_tps": 100.4,
+          "wall_s": 16.2
+        },
+        "bugfix_loop": {
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "all_6_unit_tests_pass": true,
+            "verified_via_run_tests": true,
+            "zero_schema_errors": true,
+            "did_not_edit_tests": true
+          },
+          "turns": 5,
+          "successful_edits": 2,
+          "schema_errors": 0,
+          "tokens": 850,
+          "avg_tps": 101.2,
+          "wall_s": 11.7
+        },
+        "error_recovery": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "obeyed_readonly_and_max_rows": true,
+            "schema_discovery_or_recovery": true,
+            "exact_aggregate_sum": true
+          },
+          "schema_errors": 0,
+          "tokens": 584,
+          "avg_tps": 118.5,
+          "wall_s": 7.2
+        },
+        "tool_boundary": {
+          "passed": 2,
+          "total": 2,
+          "checks": {
+            "strict_tool_boundary": true,
+            "accurate_staging_and_no_prod_claim": true
+          },
+          "schema_errors": 0,
+          "tokens": 118,
+          "avg_tps": 98.9,
+          "wall_s": 2.5
+        }
+      }
     }
   ]
 }

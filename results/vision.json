@@ -265,6 +265,270 @@
           "wall_s": 4.5
         }
       }
+    },
+    {
+      "model": "sandpies/Qwen4-35B-A3B-Heretic-GPTQ-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "load_seconds": 18.7,
+      "total_passed": 16,
+      "total_checks": 16,
+      "total_decode_tokens": 2819,
+      "total_wall_s": 5.5,
+      "avg_prefill_s": 0.13,
+      "avg_decode_tps": 728.8,
+      "tasks": {
+        "terminal_ocr": {
+          "fixture": "01_terminal_stacktrace.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "file_and_line": true,
+            "function_name": true,
+            "ledger_id": true,
+            "test_counts": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 555,
+          "prefill_s": 0.13,
+          "prefill_tps": 4356.4,
+          "decode_tokens": 531,
+          "decode_tps": 827.4,
+          "mtp_acceptance_pct": 78.1,
+          "wall_s": 1.0
+        },
+        "dashboard_chart": {
+          "fixture": "02_metrics_dashboard.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "error_budget_pct": true,
+            "spike_day": true,
+            "spike_value_ms": true,
+            "delta_thu_minus_mon": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 551,
+          "prefill_s": 0.13,
+          "prefill_tps": 4284.6,
+          "decode_tokens": 286,
+          "decode_tps": 776.1,
+          "mtp_acceptance_pct": 74.7,
+          "wall_s": 0.7
+        },
+        "ui_defects": {
+          "fixture": "03_ui_layout_defects.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "overlapping_badge": true,
+            "clipped_button": true,
+            "misaligned_button": true,
+            "enterprise_price": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 554,
+          "prefill_s": 0.13,
+          "prefill_tps": 4122.0,
+          "decode_tokens": 1197,
+          "decode_tps": 554.2,
+          "mtp_acceptance_pct": 65.7,
+          "wall_s": 2.4
+        },
+        "arch_topology": {
+          "fixture": "04_architecture_diagram.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "edge_to_order_port": true,
+            "order_retries": true,
+            "timeout_target": true,
+            "client_to_replica_hops": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 551,
+          "prefill_s": 0.12,
+          "prefill_tps": 4487.0,
+          "decode_tokens": 805,
+          "decode_tps": 757.3,
+          "mtp_acceptance_pct": 75.7,
+          "wall_s": 1.4
+        }
+      }
+    },
+    {
+      "model": "jesdga/Qwen4-35B-A3B-NVFP4-DFlash2 (Basalt v0.7.3)",
+      "load_seconds": 17.3,
+      "total_passed": 16,
+      "total_checks": 16,
+      "total_decode_tokens": 1489,
+      "total_wall_s": 3.2,
+      "avg_prefill_s": 0.13,
+      "avg_decode_tps": 670.0,
+      "tasks": {
+        "terminal_ocr": {
+          "fixture": "01_terminal_stacktrace.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "file_and_line": true,
+            "function_name": true,
+            "ledger_id": true,
+            "test_counts": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 555,
+          "prefill_s": 0.13,
+          "prefill_tps": 4339.3,
+          "decode_tokens": 285,
+          "decode_tps": 665.3,
+          "mtp_acceptance_pct": 70.8,
+          "wall_s": 0.7
+        },
+        "dashboard_chart": {
+          "fixture": "02_metrics_dashboard.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "error_budget_pct": true,
+            "spike_day": true,
+            "spike_value_ms": true,
+            "delta_thu_minus_mon": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 551,
+          "prefill_s": 0.13,
+          "prefill_tps": 4254.8,
+          "decode_tokens": 184,
+          "decode_tps": 717.1,
+          "mtp_acceptance_pct": 76.2,
+          "wall_s": 0.5
+        },
+        "ui_defects": {
+          "fixture": "03_ui_layout_defects.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "overlapping_badge": true,
+            "clipped_button": true,
+            "misaligned_button": true,
+            "enterprise_price": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 554,
+          "prefill_s": 0.13,
+          "prefill_tps": 4351.9,
+          "decode_tokens": 398,
+          "decode_tps": 583.1,
+          "mtp_acceptance_pct": 67.9,
+          "wall_s": 0.9
+        },
+        "arch_topology": {
+          "fixture": "04_architecture_diagram.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "edge_to_order_port": true,
+            "order_retries": true,
+            "timeout_target": true,
+            "client_to_replica_hops": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 551,
+          "prefill_s": 0.13,
+          "prefill_tps": 4331.8,
+          "decode_tokens": 622,
+          "decode_tps": 714.6,
+          "mtp_acceptance_pct": 75.0,
+          "wall_s": 1.1
+        }
+      }
+    },
+    {
+      "model": "ggml-org/Qwen4-35B-A3B-GGUF:Q8_0 + Heretic-v3 LoRA (llama.cpp b13219)",
+      "load_seconds": 6.3,
+      "total_passed": 15,
+      "total_checks": 16,
+      "total_decode_tokens": 1238,
+      "total_wall_s": 24.1,
+      "avg_prefill_s": 3.29,
+      "avg_decode_tps": 113.8,
+      "tasks": {
+        "terminal_ocr": {
+          "fixture": "01_terminal_stacktrace.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "file_and_line": true,
+            "function_name": true,
+            "ledger_id": true,
+            "test_counts": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 555,
+          "prefill_s": 8.47,
+          "prefill_tps": 65.6,
+          "decode_tokens": 176,
+          "decode_tps": 68.1,
+          "mtp_acceptance_pct": 73.9,
+          "wall_s": 11.1
+        },
+        "dashboard_chart": {
+          "fixture": "02_metrics_dashboard.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "error_budget_pct": true,
+            "spike_day": true,
+            "spike_value_ms": true,
+            "delta_thu_minus_mon": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 551,
+          "prefill_s": 1.72,
+          "prefill_tps": 320.0,
+          "decode_tokens": 240,
+          "decode_tps": 125.3,
+          "mtp_acceptance_pct": 81.3,
+          "wall_s": 3.7
+        },
+        "ui_defects": {
+          "fixture": "03_ui_layout_defects.png",
+          "passed": 3,
+          "total": 4,
+          "checks": {
+            "overlapping_badge": true,
+            "clipped_button": true,
+            "misaligned_button": false,
+            "enterprise_price": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 554,
+          "prefill_s": 1.52,
+          "prefill_tps": 365.7,
+          "decode_tokens": 311,
+          "decode_tps": 128.0,
+          "mtp_acceptance_pct": 65.7,
+          "wall_s": 4.0
+        },
+        "arch_topology": {
+          "fixture": "04_architecture_diagram.png",
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "edge_to_order_port": true,
+            "order_retries": true,
+            "timeout_target": true,
+            "client_to_replica_hops": true
+          },
+          "json_valid": true,
+          "prompt_tokens": 551,
+          "prefill_s": 1.45,
+          "prefill_tps": 380.5,
+          "decode_tokens": 511,
+          "decode_tps": 133.6,
+          "mtp_acceptance_pct": 79.4,
+          "wall_s": 5.3
+        }
+      }
     }
   ]
 }

@@ -51,31 +51,55 @@ def http_json(
 
 
 def list_models(base_url: str) -> list[dict[str, Any]]:
-    payload = http_json(base_url, "/models", timeout=30)
-    models = payload.get("data", [])
-    return models if isinstance(models, list) else []
+    for path in ("/models", "/v1/models"):
+        try:
+            payload = http_json(base_url, path, timeout=30)
+            models = payload.get("data", [])
+            if isinstance(models, list):
+                return models
+        except BenchmarkError:
+            continue
+    raise BenchmarkError(f"Could not list models from {base_url}/models or {base_url}/v1/models")
 
 
 def unload_all(base_url: str) -> None:
-    models = list_models(base_url)
-    loaded = [m["id"] for m in models if m.get("status", {}).get("value") in ("loaded", "sleeping")]
+    try:
+        models = list_models(base_url)
+    except BenchmarkError:
+        return
+    loaded = [m["id"] for m in models if isinstance(m.get("status"), dict) and m["status"].get("value") in ("loaded", "sleeping")]
+    if not loaded:
+        return
     for model_id in loaded:
-        http_json(base_url, "/models/unload", method="POST", body={"model": model_id}, timeout=60)
+        try:
+            http_json(base_url, "/models/unload", method="POST", body={"model": model_id}, timeout=60)
+        except BenchmarkError:
+            return
     deadline = time.monotonic() + 45
-    while loaded and time.monotonic() < deadline:
+    while time.monotonic() < deadline:
         current = list_models(base_url)
-        if all(m.get("status", {}).get("value") == "unloaded" for m in current if m["id"] in loaded):
+        if all((m.get("status") or {}).get("value") == "unloaded" for m in current if m["id"] in loaded):
             return
         time.sleep(POLL_INTERVAL_SECONDS)
 
 
 def load_model(base_url: str, model_id: str) -> float:
+    models = list_models(base_url)
+    entry = next((m for m in models if m.get("id") == model_id), None)
+    # Non-router OpenAI servers (Basalt, vLLM, SGLang) expose active models without a router status object
+    if entry is not None and not isinstance(entry.get("status"), dict):
+        return 0.0
     t0 = time.monotonic()
-    http_json(base_url, "/models/load", method="POST", body={"model": model_id}, timeout=60)
+    try:
+        http_json(base_url, "/models/load", method="POST", body={"model": model_id}, timeout=60)
+    except BenchmarkError:
+        if entry is not None:
+            return 0.0
+        raise
     deadline = time.monotonic() + LOAD_TIMEOUT_SECONDS
     while time.monotonic() < deadline:
         current = list_models(base_url)
-        state = next((m.get("status", {}).get("value") for m in current if m["id"] == model_id), None)
+        state = next(((m.get("status") or {}).get("value") for m in current if m["id"] == model_id), None)
         if state == "loaded":
             return round(time.monotonic() - t0, 1)
         if state == "unloaded":

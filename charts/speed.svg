@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="428" viewBox="0 0 880 428">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="626" viewBox="0 0 880 626">
 <style>
   .bg { fill: #0d1117; }
   .card { fill: #161b22; stroke: #30363d; stroke-width: 1; }
@@ -10,52 +10,82 @@
   .note { fill: #8b949e; font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
   .foot { fill: #8b949e; font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 </style>
-<rect class="bg" width="880" height="428" rx="12" />
-<rect class="card" x="24" y="24" width="406" height="344" rx="10" />
+<rect class="bg" width="880" height="626" rx="12" />
+<rect class="card" x="24" y="24" width="406" height="542" rx="10" />
 <text class="title" x="42" y="52">Decode Speed (Warm Cache)</text>
 <text class="sub" x="42" y="70">512-token code generation</text>
 <text class="lbl" x="42" y="100">Qwen4-35B-A3B:Q8_0</text>
 <text class="val" x="412" y="100" text-anchor="end">146.4 t/s</text>
 <rect class="track" x="42" y="108" width="370" height="10" rx="5" />
-<rect fill="#22c55e" x="42" y="108" width="242.5" height="10" rx="5" />
+<rect fill="#22c55e" x="42" y="108" width="71.6" height="10" rx="5" />
 <text class="note" x="42" y="134">cold 77.1 t/s · load 5.9s · VRAM 30.3/31.8 GiB</text>
 <text class="lbl" x="42" y="166">Inkling-2-Mini:UD-Q8_K_XL</text>
 <text class="val" x="412" y="166" text-anchor="end">183.3 t/s</text>
 <rect class="track" x="42" y="174" width="370" height="10" rx="5" />
-<rect fill="#38bdf8" x="42" y="174" width="303.6" height="10" rx="5" />
+<rect fill="#38bdf8" x="42" y="174" width="89.6" height="10" rx="5" />
 <text class="note" x="42" y="200">cold 101.2 t/s · load 10.1s · VRAM 29.2/31.8 GiB</text>
 <text class="lbl" x="42" y="232">Qwen3.8-27B:UD-Q6_K_XL</text>
 <text class="val" x="412" y="232" text-anchor="end">113.2 t/s</text>
 <rect class="track" x="42" y="240" width="370" height="10" rx="5" />
-<rect fill="#a78bfa" x="42" y="240" width="187.5" height="10" rx="5" />
+<rect fill="#a78bfa" x="42" y="240" width="55.3" height="10" rx="5" />
 <text class="note" x="42" y="266">cold 110.4 t/s · load 10.8s · VRAM 31.4/31.8 GiB</text>
 <text class="lbl" x="42" y="298">NVIDIA-Nemotron-3.5-Light…</text>
 <text class="val" x="412" y="298" text-anchor="end">223.4 t/s</text>
 <rect class="track" x="42" y="306" width="370" height="10" rx="5" />
-<rect fill="#f59e0b" x="42" y="306" width="370.0" height="10" rx="5" />
+<rect fill="#f59e0b" x="42" y="306" width="109.2" height="10" rx="5" />
 <text class="note" x="42" y="332">cold 90.5 t/s · load 5.5s · VRAM 30.8/31.8 GiB</text>
-<rect class="card" x="450" y="24" width="406" height="344" rx="10" />
+<text class="lbl" x="42" y="364">Qwen4-35B-A3B-Heretic-GPT…</text>
+<text class="val" x="412" y="364" text-anchor="end">757.0 t/s</text>
+<rect class="track" x="42" y="372" width="370" height="10" rx="5" />
+<rect fill="#f43f5e" x="42" y="372" width="370.0" height="10" rx="5" />
+<text class="note" x="42" y="398">cold 642.7 t/s · load 17.5s · VRAM 23.2/31.8 GiB</text>
+<text class="lbl" x="42" y="430">Qwen4-35B-A3B-NVFP4-DFlas…</text>
+<text class="val" x="412" y="430" text-anchor="end">751.2 t/s</text>
+<rect class="track" x="42" y="438" width="370" height="10" rx="5" />
+<rect fill="#14b8a6" x="42" y="438" width="367.2" height="10" rx="5" />
+<text class="note" x="42" y="464">cold 643.7 t/s · load 16.9s · VRAM 22.7/31.8 GiB</text>
+<text class="lbl" x="42" y="496">Qwen4-35B-A3B:Q8_0 + Here…</text>
+<text class="val" x="412" y="496" text-anchor="end">129.9 t/s</text>
+<rect class="track" x="42" y="504" width="370" height="10" rx="5" />
+<rect fill="#e879f9" x="42" y="504" width="63.5" height="10" rx="5" />
+<text class="note" x="42" y="530">cold 70.4 t/s · load 6.2s · VRAM 30.8/31.8 GiB</text>
+<rect class="card" x="450" y="24" width="406" height="542" rx="10" />
 <text class="title" x="468" y="52">Prompt Prefill Speed</text>
 <text class="sub" x="468" y="70">5.5K-token TypeScript prompt</text>
 <text class="lbl" x="468" y="100">Qwen4-35B-A3B:Q8_0</text>
 <text class="val" x="838" y="100" text-anchor="end">1,656 t/s</text>
 <rect class="track" x="468" y="108" width="370" height="10" rx="5" />
-<rect fill="#22c55e" x="468" y="108" width="120.3" height="10" rx="5" />
+<rect fill="#22c55e" x="468" y="108" width="18.7" height="10" rx="5" />
 <text class="note" x="468" y="134">~3.35s (5,552 tok) · draft 62.7%</text>
 <text class="lbl" x="468" y="166">Inkling-2-Mini:UD-Q8_K_XL</text>
 <text class="val" x="838" y="166" text-anchor="end">5,091 t/s</text>
 <rect class="track" x="468" y="174" width="370" height="10" rx="5" />
-<rect fill="#38bdf8" x="468" y="174" width="370.0" height="10" rx="5" />
+<rect fill="#38bdf8" x="468" y="174" width="57.5" height="10" rx="5" />
 <text class="note" x="468" y="200">~1.16s (5,917 tok) · draft 59.0%</text>
 <text class="lbl" x="468" y="232">Qwen3.8-27B:UD-Q6_K_XL</text>
 <text class="val" x="838" y="232" text-anchor="end">3,427 t/s</text>
 <rect class="track" x="468" y="240" width="370" height="10" rx="5" />
-<rect fill="#a78bfa" x="468" y="240" width="249.1" height="10" rx="5" />
+<rect fill="#a78bfa" x="468" y="240" width="38.7" height="10" rx="5" />
 <text class="note" x="468" y="266">~1.63s (5,582 tok) · draft 22.1%</text>
 <text class="lbl" x="468" y="298">NVIDIA-Nemotron-3.5-Light…</text>
 <text class="val" x="838" y="298" text-anchor="end">3,956 t/s</text>
 <rect class="track" x="468" y="306" width="370" height="10" rx="5" />
-<rect fill="#f59e0b" x="468" y="306" width="287.6" height="10" rx="5" />
+<rect fill="#f59e0b" x="468" y="306" width="44.7" height="10" rx="5" />
 <text class="note" x="468" y="332">~1.42s (5,606 tok) · draft 80.1%</text>
-<text class="foot" x="24" y="414">RTX 5090 32 GB · Ryzen 9 9950X3D (16C) · 64 GB DDR5-6000 · llama.cpp b12970</text>
+<text class="lbl" x="468" y="364">Qwen4-35B-A3B-Heretic-GPT…</text>
+<text class="val" x="838" y="364" text-anchor="end">32,736 t/s</text>
+<rect class="track" x="468" y="372" width="370" height="10" rx="5" />
+<rect fill="#f43f5e" x="468" y="372" width="370.0" height="10" rx="5" />
+<text class="note" x="468" y="398">~0.17s (5,552 tok) · draft 85.2%</text>
+<text class="lbl" x="468" y="430">Qwen4-35B-A3B-NVFP4-DFlas…</text>
+<text class="val" x="838" y="430" text-anchor="end">32,582 t/s</text>
+<rect class="track" x="468" y="438" width="370" height="10" rx="5" />
+<rect fill="#14b8a6" x="468" y="438" width="368.3" height="10" rx="5" />
+<text class="note" x="468" y="464">~0.17s (5,552 tok) · draft 78.8%</text>
+<text class="lbl" x="468" y="496">Qwen4-35B-A3B:Q8_0 + Here…</text>
+<text class="val" x="838" y="496" text-anchor="end">1,492 t/s</text>
+<rect class="track" x="468" y="504" width="370" height="10" rx="5" />
+<rect fill="#e879f9" x="468" y="504" width="16.9" height="10" rx="5" />
+<text class="note" x="468" y="530">~3.72s (5,552 tok) · draft 67.2%</text>
+<text class="foot" x="24" y="612">RTX 5090 32 GB · Ryzen 9 9950X3D (16C) · 64 GB DDR5-6000 · llama.cpp b12970</text>
 </svg>
