@@ -17,6 +17,7 @@ Built from the reusable [`ibockowsky/llama-hybrid-bench`](https://github.com/ibo
 
 | Model & Engine | Warm Decode | Prefill (5.5K / 116K) | VRAM Used | Coding (32) | Context (`8K→116K`) | Agentic (12) | Vision (16) |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| **`sandpies/Qwen4-35B-A3B-Unbound-v1.2-MXFP8L4` (`Basalt v0.7.3`)** | **832.4 t/s** *(peak 1,169)* | **26,451 / 30,282 t/s** | **23.1 / 31.8 GiB** | **32/32 (19.5 s)** | **12/12 (@691 t/s)** | **12/12 (4.5 s)** | — |
 | **`sandpies/Qwen4-35B-A3B-Heretic-GPTQ-NVFP4-DFlash2` (`Basalt v0.7.3`)** | **757.0 t/s** *(peak 827)* | **32,736 / 33,732 t/s** | **23.2 / 31.8 GiB** | **32/32 (51.7 s)** | **12/12 (@740 t/s)** | **12/12 (5.5 s)** | **16/16 (5.5 s)** |
 | **`jesdga/Qwen4-35B-A3B-NVFP4-DFlash2` (`Basalt v0.7.3`, Stock)** | **751.2 t/s** *(peak 874)* | **32,582 / 33,628 t/s** | **22.7 / 31.8 GiB** | 25/32 (43.0 s) | **12/12 (@745 t/s)** | **12/12 (5.2 s)** | **16/16 (3.2 s)** |
 | **`ggml-org/Qwen4-35B-A3B-GGUF:Q8_0` (`llama.cpp`, Stock)** | 146.4 t/s *(b13219: 140.1)* | 1,656 / 2,125 t/s | 30.3 / 31.8 GiB | **32/32 (193 s)** | **12/12 (@110 t/s)** | **12/12 (36.9 s)** | **16/16 (28.0 s)** |
@@ -87,17 +88,21 @@ Because our 3-task 32-test coding suite saturates at `32/32` for both `GPTQ-NVFP
 
 | Suite & Sampling | Setup | Overall Score | Breakdown | Trunc / Fmt Miss | Avg Decode | Wall Time |
 |---|---|---:|---|---:|---:|---:|
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `GPTQ-NVFP4`** | **19/30 (63.3%)** | E 6/6 · M 9/12 · H 4/12 | **0 trunc** | **693.9 t/s** | **6.7 min** |
-| **LiveCodeBench v6** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `GPTQ-NVFP4`** | **17/30 (56.7%)** | E 6/6 · M 8/12 · H 3/12 | **0 trunc** | **747.2 t/s** *(peak 1,169)* | **3.4 min** |
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo 6-PR` `Q8_0+Heretic-v3` | 14/30 (46.7%) | E 5/6 · M 8/12 · H 1/12 | 10 trunc *(70.0% cond.)* | 179.5 t/s | 22.0 min |
-| **LiveCodeBench v6** (`t=0.0`, `8K`) | `llama.cpp Turbo 6-PR` `Q8_0+Heretic-v3` | 14/30 (46.7%) | E 6/6 · M 6/12 · H 2/12 | 13 trunc *(82.4% cond.)* | 197.8 t/s *(peak 256.4)* | 12.3 min |
-| **Aider Polyglot** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `GPTQ-NVFP4`** | **10/24 (41.7%)** *(p@1: 4/24)* | Py 5/8 · Go 3/8 · Rs 2/8 | 12 fmt miss | **721.2 t/s** | **7.0 min** |
-| **Aider Polyglot** (`t=0.6`, `16K`) | `Basalt v0.7.3` `GPTQ-NVFP4` | 6/24 (25.0%) *(p@1: 4/24)* | Py 4/8 · Go 1/8 · Rs 1/8 | 14 fmt miss | 610.2 t/s | 11.6 min |
-| **Aider Polyglot** (`t=0.6`, `16K`) | `llama.cpp Turbo 6-PR` `Q8_0+Heretic-v3` | 6/24 (25.0%) *(p@1: **5/24**)* | Py 4/8 · Go 2/8 · Rs 0/8 | 18 fmt miss | 162.4 t/s | 35.0 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `Unbound v1.2 MXFP8L4`** | **20/30 (66.7%)** | E 6/6 · M 9/12 · **H 5/12** | **0 trunc** | **710.9 t/s** *(peak 1,169)* | **4.8 min** |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`llama.cpp Turbo` `Stock Q8_0` (`B10K`)** | **20/30 (66.7%)** | E 6/6 · **M 11/12** · H 3/12 | **0 trunc** | 161.4 t/s *(peak 265)* | 24.9 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`llama.cpp Turbo` `NVFP4-MID-HIGH` (`100% VRAM`)** | **19/30 (63.3%)** | E 6/6 · M 10/12 · H 3/12 | **0 trunc** | **304.6 t/s** *(peak 467)* | 12.3 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `Basalt v0.7.3` `Heretic V1 GPTQ-NVFP4` | 19/30 (63.3%) | E 6/6 · M 9/12 · H 4/12 | **0 trunc** | 693.9 t/s | 6.7 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Q8_0+Heretic-v3` (`B10K`) | 15/30 (50.0%) | E 5/6 · M 8/12 · H 2/12 | **0 trunc** *(-16.7 pp LoRA)* | 174.4 t/s | 18.0 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Q8_0+Heretic-v3` *(unbudgeted)* | 14/30 (46.7%) | E 5/6 · M 8/12 · H 1/12 | 10 trunc *(70.0% cond.)* | 179.5 t/s | 22.0 min |
+| **Aider Polyglot** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `Unbound v1.2 MXFP8L4`** | **12/24 (50.0%)** *(p@1: **6/24**)* | **Py 6/8 · Go 3/8 · Rs 3/8** | 12 fmt miss | **719.5 t/s** | **3.6 min** |
+| **Aider Polyglot** (`t=0.0`, `8K`) | `Basalt v0.7.3` `Heretic V1 GPTQ-NVFP4` | 10/24 (41.7%) *(p@1: 4/24)* | Py 5/8 · Go 3/8 · Rs 2/8 | 12 fmt miss | 721.2 t/s | 7.0 min |
+| **Aider Polyglot** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Q8_0+Heretic-v3` | 6/24 (25.0%) *(p@1: 5/24)* | Py 4/8 · Go 2/8 · Rs 0/8 | 18 fmt miss | 162.4 t/s | 35.0 min |
 
-Key takeaways from the 54-task public suite:
-1. **Thinking-budget discipline beats raw bit-width on hard reasoning:** `Basalt v0.7.3` (`GPTQ-NVFP4`) had **zero** length truncations (`0/30`), hitting **`63.3%`** on LiveCodeBench v6 in `6.7 min`. Unbudgeted `llama.cpp` (`Q8_0 + Heretic-v3`) spiraled past `16,384` tokens inside `<think>` on `10/12` Hard problems — yet on problems where it *did* close `</think>`, its conditional pass rate was **`70.0%–82.4%`**, confirming strong `Q8_0` reasoning that needs `--reasoning-budget` in `llama.cpp`.
-2. **Sampling is workload-dependent:** algorithmic reasoning (`LiveCodeBench v6`) jumped **`+6.6 pp`** (`56.7% → 63.3%`) with `t=0.6, top_p=0.95, presence_penalty=0.5, max_tokens=16384`, whereas strict `SEARCH/REPLACE` diff editing (`Aider Polyglot`) performed dramatically better with **deterministic `t=0.0` + tighter `8K` budget (`41.7%` vs `25.0%`)**.
+Key takeaways from the 54-task public suite + Wave 2 ablations ([`results/unbound_mxfp8l4_and_nvfp4_gguf.json`](results/unbound_mxfp8l4_and_nvfp4_gguf.json)):
+1. **New overall RTX 5090 champion (`Unbound v1.2 MXFP8L4` on Basalt v0.7.3):** keeping just 4 boundary MoE layers (`L0, L1, L38, L39`) in 8-bit `MXFP8` + 2,900-conv code-calibrated `GPTQ-NVFP4` matched full 8-bit `Stock Q8_0` on LiveCodeBench v6 (**`20/30 = 66.7%`**, winning `Hard` **`5/12`** vs `3/12`), set a new **Aider Polyglot record (`12/24 = 50.0%` in `3.6 min`)**, swept `32/32` coding in **`19.5 s`** and `12/12` agentic in **`4.5 s`**, hit **`832.4 t/s` warm** (`23.1 GiB` VRAM), and delivered `5/5` on red-team sanity prompts.
+2. **Controlled Abliteration Tax (`-16.7 pp` hidden by easy tests):** on identical `llama.cpp Turbo Q8_0` + `reasoning-budget=10240`, removing the 190 MB `Heretic-v3` LoRA jumped LiveCodeBench v6 from **`15/30 (50.0%)` → `20/30 (66.7%)`** (`Medium 11/12 = 91.7%`, zero `SyntaxError`s) — an intelligence drop completely invisible on our saturated 32-test coding suite (`32/32`).
+3. **100% VRAM `NVFP4` GGUF in `llama.cpp` (`esatapedico NVFP4-MID-HIGH`):** fits in `25.5 GiB` VRAM (zero `--cpu-moe`), reaching **`19/30 (63.3%)`** on LiveCodeBench v6 at **`304.6 t/s` avg / `467.4 t/s` peak** and **`11,034 t/s` 5.5K prefill** (`6.7×` faster prefill than `Q8_0`), cleanly quantifying the remaining `~2.7×` prefill gap vs Basalt waiting for a native `sm_120a` CUTLASS NVFP4 MoE (`MUL_MAT_ID`) kernel.
+4. **Thinking budget & sampling discipline:** `--reasoning-budget` in `llama.cpp` eliminated `10/30` length truncations (must always be strictly `< max_tokens`), `t=0.6 + 16K` boosted LiveCodeBench (`+6.6 pp`), while deterministic `t=0.0 + 8K` dominated `SEARCH/REPLACE` diff editing (`Aider Polyglot`).
 
 ---
 
