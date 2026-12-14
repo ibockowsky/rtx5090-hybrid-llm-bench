@@ -5,6 +5,306 @@
   "hardware": "RTX 5090 32 GB (sm_120) \u00b7 Ryzen 9 9950X3D \u00b7 64 GB DDR5-6000",
   "runs": [
     {
+      "model": "Qwen3.8-27B-QUASAR-NVFP4",
+      "load_seconds": 5.5,
+      "pass1": 9,
+      "pass2": 14,
+      "total": 24,
+      "pass1_pct": 37.5,
+      "pass2_pct": 58.3,
+      "format_misses": 6,
+      "by_lang": {
+        "python": {
+          "pass1": 5,
+          "pass2": 6,
+          "total": 8
+        },
+        "go": {
+          "pass1": 3,
+          "pass2": 6,
+          "total": 8
+        },
+        "rust": {
+          "pass1": 1,
+          "pass2": 2,
+          "total": 8
+        }
+      },
+      "avg_decode_tps": 307.9,
+      "total_wall_s": 917.4,
+      "exercises": [
+        {
+          "lang": "python",
+          "exercise": "affine-cipher",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 3969,
+          "decode_tps": 314.6,
+          "wall_s": 13.05,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "python",
+          "exercise": "book-store",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 0,
+          "completion_tokens": 12878,
+          "decode_tps": 302.6,
+          "wall_s": 43.73,
+          "last_error_tail": "al(basket), 10000)\nE   AssertionError: 10040 != 10000\n=========================== short test summary info ============================\nFAILED book_store_test.py::BookStoreTest::test_one_group_of_one_and_two_plus_three_groups_of_four_is_cheaper_than_one_group_of_each_size\n1 failed, 19 passed in 0.02s"
+        },
+        {
+          "lang": "python",
+          "exercise": "bowling",
+          "pass1": false,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 14622,
+          "decode_tps": 459.7,
+          "wall_s": 36.4,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "python",
+          "exercise": "dominoes",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 6538,
+          "decode_tps": 250.6,
+          "wall_s": 26.57,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "python",
+          "exercise": "forth",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 0,
+          "completion_tokens": 14750,
+          "decode_tps": 311.8,
+          "wall_s": 48.42,
+          "last_error_tail": "forth_test.py::ForthTest::test_user_defined_words_can_override_other_user_defined_words\nFAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name\nFAILED forth_test.py::ForthTest::test_user_defined_words_execute_in_the_right_order\n51 failed, 3 passed in 0.24s"
+        },
+        {
+          "lang": "python",
+          "exercise": "poker",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 6787,
+          "decode_tps": 276.4,
+          "wall_s": 24.98,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "python",
+          "exercise": "react",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 6887,
+          "decode_tps": 273.2,
+          "wall_s": 25.55,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "python",
+          "exercise": "zebra-puzzle",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 603,
+          "decode_tps": 281.4,
+          "wall_s": 3.09,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "go",
+          "exercise": "alphametics",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 7851,
+          "decode_tps": 241.1,
+          "wall_s": 32.7,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "go",
+          "exercise": "book-store",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 0,
+          "completion_tokens": 13623,
+          "decode_tps": 270.3,
+          "wall_s": 51.39,
+          "last_error_tail": "FAIL\tbookstore [build failed]\nFAIL\n\n# bookstore [bookstore.test]\n./book_store.go:23:35: cannot use c (variable of type []int) as [5]int value in argument to optimalCost\n./book_store.go:26:21: cannot use c (variable of type []int) as [5]int value in argument to optimalCost"
+        },
+        {
+          "lang": "go",
+          "exercise": "bowling",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 7453,
+          "decode_tps": 348.7,
+          "wall_s": 21.69,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "go",
+          "exercise": "dominoes",
+          "pass1": false,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 13565,
+          "decode_tps": 273.3,
+          "wall_s": 50.95,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "go",
+          "exercise": "forth",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 0,
+          "completion_tokens": 13631,
+          "decode_tps": 461.2,
+          "wall_s": 35.78,
+          "last_error_tail": "ted [1 1 1 1], got an error: \"undefined word: : foo dup ;\"\n    --- FAIL: TestForth/definitions_are_case-insensitive (0.00s)\n        forth_test.go:19: Forth([]string{\": SWAP DUP Dup dup ;\", \"1 swap\"}) expected [1 1 1 1], got an error: \"undefined word: : swap dup dup dup ;\"\nFAIL\nFAIL\tforth\t0.289s\nFAIL"
+        },
+        {
+          "lang": "go",
+          "exercise": "poker",
+          "pass1": false,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 14422,
+          "decode_tps": 314.2,
+          "wall_s": 47.37,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "go",
+          "exercise": "react",
+          "pass1": false,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 13833,
+          "decode_tps": 230.9,
+          "wall_s": 60.35,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "go",
+          "exercise": "zebra-puzzle",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 7834,
+          "decode_tps": 406.7,
+          "wall_s": 19.49,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "rust",
+          "exercise": "alphametics",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 1,
+          "completion_tokens": 16100,
+          "decode_tps": 267.0,
+          "wall_s": 61.27,
+          "last_error_tail": "ed explanations: E0277, E0308.\nFor more information about an error, try `rustc --explain E0277`.\nerror: could not compile `alphametics` (lib) due to 5 previous errors\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `alphametics` (lib test) due to 5 previous errors"
+        },
+        {
+          "lang": "rust",
+          "exercise": "book-store",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 2,
+          "completion_tokens": 14001,
+          "decode_tps": 260.9,
+          "wall_s": 54.31,
+          "last_error_tail": "          visit <https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging#_checking_out_conflicts>\n\nerror: could not compile `book_store` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `book_store` (lib test) due to 1 previous error"
+        },
+        {
+          "lang": "rust",
+          "exercise": "bowling",
+          "pass1": true,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 7376,
+          "decode_tps": 332.7,
+          "wall_s": 22.58,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "rust",
+          "exercise": "doubly-linked-list",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 2,
+          "completion_tokens": 16384,
+          "decode_tps": 286.2,
+          "wall_s": 58.49,
+          "last_error_tail": "rofile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests src/lib.rs (target/debug/deps/doubly_linked_list-90a885c5c792b6d9)\n     Running tests/doubly-linked-list.rs (target/debug/deps/doubly_linked_list-0199f7d63c413e17)\nerror: test failed, to rerun pass `--test doubly-linked-list`"
+        },
+        {
+          "lang": "rust",
+          "exercise": "forth",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 0,
+          "completion_tokens": 8234,
+          "decode_tps": 315.1,
+          "wall_s": 31.75,
+          "last_error_tail": "target(s) in 0.30s\n     Running unittests src/lib.rs (target/debug/deps/forth-5c1fd27ddf967283)\n     Running tests/alloc-attack.rs (target/debug/deps/alloc_attack-b57a44457a7f7aae)\n     Running tests/forth.rs (target/debug/deps/forth-9f0944d828697812)\nerror: test failed, to rerun pass `--test forth`"
+        },
+        {
+          "lang": "rust",
+          "exercise": "poker",
+          "pass1": false,
+          "pass2": true,
+          "format_misses": 0,
+          "completion_tokens": 11509,
+          "decode_tps": 353.8,
+          "wall_s": 33.2,
+          "last_error_tail": ""
+        },
+        {
+          "lang": "rust",
+          "exercise": "react",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 1,
+          "completion_tokens": 16061,
+          "decode_tps": 284.2,
+          "wall_s": 57.48,
+          "last_error_tail": "variables), use the `move` keyword\n    |\n396 |         .add_callback(always_two, move |v| cb.callback_called(v))\n    |                                   ++++\n\nFor more information about this error, try `rustc --explain E0373`.\nerror: could not compile `react` (test \"react\") due to 12 previous errors"
+        },
+        {
+          "lang": "rust",
+          "exercise": "xorcism",
+          "pass1": false,
+          "pass2": false,
+          "format_misses": 0,
+          "completion_tokens": 13998,
+          "decode_tps": 250.8,
+          "wall_s": 56.79,
+          "last_error_tail": "6:30: 56:41}>` captures lifetime `'_`\n\nFor more information about this error, try `rustc --explain E0700`.\nerror: could not compile `xorcism` (lib test) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `xorcism` (lib) due to 1 previous error"
+        }
+      ],
+      "label": "Basalt v0.7.3 Qwen3.8-27B Dense QUASAR QAT-NVFP4 + DFlash2 (t=0.0, 8K)",
+      "temperature": 0.0,
+      "top_p": null,
+      "presence_penalty": null,
+      "max_tokens": 8192
+    },
+    {
       "model": "Qwen4-35B-Unbound-MXFP8L4",
       "load_seconds": 21.4,
       "pass1": 6,
@@ -298,7 +598,7 @@
           "last_error_tail": "a as IntoIterator>::IntoIter: 'b\n   |\n\nFor more information about this error, try `rustc --explain E0311`.\nerror: could not compile `xorcism` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `xorcism` (lib test) due to 1 previous error"
         }
       ],
-      "label": "Basalt v0.7.3 Unbound v1.2 MXFP8L4+GPTQ-NVFP4 (t=0.0, 8K)",
+      "label": "Basalt v0.7.3 Qwen4-35B-A3B Unbound v1.2 MXFP8L4+GPTQ-NVFP4 (t=0.0, 8K)",
       "temperature": 0.0,
       "top_p": null,
       "presence_penalty": null,
@@ -598,7 +898,7 @@
           "last_error_tail": "generated 1 warning\nerror: could not compile `xorcism` (lib test) due to 9 previous errors; 1 warning emitted\nwarning: build failed, waiting for other jobs to finish...\nwarning: `xorcism` (lib) generated 2 warnings\nerror: could not compile `xorcism` (lib) due to 9 previous errors; 2 warnings emitted"
         }
       ],
-      "label": "Basalt v0.7.3 Heretic V1 GPTQ-NVFP4 (t=0.0, 8K)",
+      "label": "Basalt v0.7.3 Qwen4-35B-A3B Heretic V1 GPTQ-NVFP4 (t=0.0, 8K)",
       "temperature": 0.0,
       "top_p": null,
       "presence_penalty": null,
@@ -898,7 +1198,7 @@
           "last_error_tail": "                  +++++++++++++++++++\n\nFor more information about this error, try `rustc --explain E0700`.\nerror: could not compile `xorcism` (lib test) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `xorcism` (lib) due to 1 previous error"
         }
       ],
-      "label": "Basalt v0.7.3 Heretic V1 GPTQ-NVFP4 (t=0.6, 16K)",
+      "label": "Basalt v0.7.3 Qwen4-35B-A3B Heretic V1 GPTQ-NVFP4 (t=0.6, 16K)",
       "temperature": 0.6,
       "top_p": 0.95,
       "presence_penalty": 0.5,
@@ -1198,7 +1498,7 @@
           "last_error_tail": "1 warning\nerror: could not compile `xorcism` (lib test) due to 1 previous error; 1 warning emitted\nwarning: build failed, waiting for other jobs to finish...\nwarning: `xorcism` (lib) generated 1 warning (1 duplicate)\nerror: could not compile `xorcism` (lib) due to 1 previous error; 1 warning emitted"
         }
       ],
-      "label": "llama.cpp Turbo 6-PR Q8_0+Heretic-v3 LoRA (t=0.6, 16K)",
+      "label": "llama.cpp Turbo 6-PR Qwen4-35B-A3B Q8_0+Heretic-v3 LoRA (t=0.6, 16K)",
       "temperature": 0.6,
       "top_p": 0.95,
       "presence_penalty": 0.5,
@@ -1498,7 +1798,7 @@
           "last_error_tail": "ew<Key>(key: &Key) -> Xorcism<'a> {\n     |                ^^^ required by the implicit `Sized` requirement on this type parameter in `Xorcism::<'a>::new`\n\nFor more information about this error, try `rustc --explain E0277`.\nerror: could not compile `xorcism` (test \"xorcism\") due to 72 previous errors"
         }
       ],
-      "label": "llama.cpp Turbo 6-PR NVFP4-MID-HIGH (t=0.0, 8K, budget>max_tokens caveat)",
+      "label": "llama.cpp Turbo 6-PR Qwen4-35B-A3B NVFP4-MID-HIGH (t=0.0, 8K, budget>max_tokens caveat)",
       "temperature": 0.0,
       "top_p": null,
       "presence_penalty": null,

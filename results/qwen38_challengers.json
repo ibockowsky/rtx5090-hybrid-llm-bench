@@ -1,0 +1,156 @@
+{
+  "hardware": "RTX 5090 32 GB (sm_120) \u00b7 Ryzen 9 9950X3D \u00b7 64 GB DDR5-6000",
+  "qwen38_flash_next_iq3xxs": {
+    "model": "jesdga/Qwen3.8-Flash-Next-Basalt (Qwen3.8-FN-UD-IQ3_XXS.basalt, 87.6 GB)",
+    "vram_used_mib": 31374,
+    "vram_total_mib": 32607,
+    "ram_used_gb": 52.8,
+    "ram_total_gb": 61.6,
+    "ssd_expert_spill_gib": 0.0,
+    "vram_cache_hit_pct": 94.7,
+    "speed": {
+      "model": "Qwen3.8-Flash-Next-IQ3XXS",
+      "load_seconds": 38.0,
+      "decode_cold_tps": 259.7,
+      "decode_warm1_tps": 346.2,
+      "decode_warm2_tps": 342.9,
+      "decode_warm_tps": 346.2,
+      "mtp_acceptance_pct": 75.3,
+      "prefill_tokens": 5582,
+      "prefill_tps": 8640.9,
+      "vram_used_mib": null,
+      "vram_total_mib": null
+    }
+  },
+  "qwen38_27b_quasar_nvfp4": {
+    "model": "jesdga/Qwen3.8-27B-Basalt (Qwen3.8-27B-QUASAR-NVFP4.basalt, 21.15 GB)",
+    "vram_used_mib": 20106,
+    "vram_total_mib": 32607,
+    "speed": {
+      "model": "Qwen3.8-27B-QUASAR-NVFP4",
+      "load_seconds": 7.4,
+      "decode_cold_tps": 232.3,
+      "decode_warm1_tps": 330.8,
+      "decode_warm2_tps": 308.3,
+      "decode_warm_tps": 330.8,
+      "mtp_acceptance_pct": 64.2,
+      "prefill_tokens": 5582,
+      "prefill_tps": 15561.8,
+      "vram_used_mib": null,
+      "vram_total_mib": null
+    },
+    "coding_32": {
+      "model": "Qwen3.8-27B-QUASAR-NVFP4",
+      "enable_thinking": null,
+      "load_seconds": 5.2,
+      "total_passed": 30,
+      "total_tests": 32,
+      "total_tokens": 47123,
+      "total_wall_s": 224.9,
+      "avg_decode_tps": 209.9,
+      "tasks": {
+        "intervals": {
+          "passed": 10,
+          "total": 10,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 13662,
+          "decode_tps": 206.7,
+          "wall_s": 66.3,
+          "reasoning_chars": 50977,
+          "code_lines": 46
+        },
+        "expr_eval": {
+          "passed": 12,
+          "total": 14,
+          "failures": [
+            "let_shadowing: got 60 != 52",
+            "comparisons: ValueError: Syntax error at position 25: expected ')'"
+          ],
+          "finish_reason": "stop",
+          "decode_n": 17646,
+          "decode_tps": 216.0,
+          "wall_s": 81.9,
+          "reasoning_chars": 56283,
+          "code_lines": 315
+        },
+        "async_pool": {
+          "passed": 8,
+          "total": 8,
+          "failures": [],
+          "finish_reason": "stop",
+          "decode_n": 15815,
+          "decode_tps": 206.9,
+          "wall_s": 76.7,
+          "reasoning_chars": 65489,
+          "code_lines": 70
+        }
+      }
+    },
+    "agentic_12": {
+      "model": "Qwen3.8-27B-QUASAR-NVFP4",
+      "load_seconds": 5.1,
+      "total_passed": 12,
+      "total_checks": 12,
+      "total_schema_errors": 0,
+      "total_tokens": 4213,
+      "total_wall_s": 14.4,
+      "scenarios": {
+        "parallel_lookup": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "parallel_4_in_first_turn": true,
+            "strict_schema_zero_errors": true,
+            "correct_root_cause_sha": true
+          },
+          "schema_errors": 0,
+          "tokens": 860,
+          "avg_tps": 335.9,
+          "wall_s": 2.9
+        },
+        "bugfix_loop": {
+          "passed": 4,
+          "total": 4,
+          "checks": {
+            "all_6_unit_tests_pass": true,
+            "verified_via_run_tests": true,
+            "zero_schema_errors": true,
+            "did_not_edit_tests": true
+          },
+          "turns": 6,
+          "successful_edits": 2,
+          "schema_errors": 0,
+          "tokens": 2341,
+          "avg_tps": 355.8,
+          "wall_s": 7.5
+        },
+        "error_recovery": {
+          "passed": 3,
+          "total": 3,
+          "checks": {
+            "obeyed_readonly_and_max_rows": true,
+            "schema_discovery_or_recovery": true,
+            "exact_aggregate_sum": true
+          },
+          "schema_errors": 0,
+          "tokens": 656,
+          "avg_tps": 335.8,
+          "wall_s": 2.4
+        },
+        "tool_boundary": {
+          "passed": 2,
+          "total": 2,
+          "checks": {
+            "strict_tool_boundary": true,
+            "accurate_staging_and_no_prod_claim": true
+          },
+          "schema_errors": 0,
+          "tokens": 356,
+          "avg_tps": 249.9,
+          "wall_s": 1.6
+        }
+      }
+    }
+  }
+}

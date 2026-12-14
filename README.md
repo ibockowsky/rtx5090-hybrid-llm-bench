@@ -15,8 +15,10 @@ Built from the reusable [`ibockowsky/llama-hybrid-bench`](https://github.com/ibo
 
 ![Coding Benchmark](charts/coding.svg)
 
-| Model & Engine | Warm Decode | Prefill (5.5K / 116K) | VRAM Used | Coding (32) | Context (`8K→116K`) | Agentic (12) | Vision (16) |
+| Model & Engine | Warm Decode | Prefill (5.5K / 116K) | VRAM / RAM Used | Coding (32) | Context (`8K→116K`) | Agentic (12) | Vision (16) |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| **`jesdga/Qwen3.8-Flash-Next-UD-IQ3_XXS` (`Basalt v0.7.3`)** | **346.2 t/s** *(94.7% VRAM hit)* | **8,641 / — t/s** | **28.7 GiB + 23.0 GiB RAM** | — *(**90.0% LCB!**)* | — | — | — |
+| **`jesdga/Qwen3.8-27B-QUASAR-NVFP4` Dense (`Basalt v0.7.3`)** | **330.8 t/s** *(peak 461)* | **15,562 / — t/s** | **20.1 / 31.8 GiB** | 30/32 (225 s) *(**83.3% LCB!**)* | — | **12/12 (14.4 s)** | — |
 | **`sandpies/Qwen4-35B-A3B-Unbound-v1.2-MXFP8L4` (`Basalt v0.7.3`)** | **832.4 t/s** *(peak 1,169)* | **26,451 / 30,282 t/s** | **23.1 / 31.8 GiB** | **32/32 (19.5 s)** | **12/12 (@691 t/s)** | **12/12 (4.5 s)** | — |
 | **`sandpies/Qwen4-35B-A3B-Heretic-GPTQ-NVFP4-DFlash2` (`Basalt v0.7.3`)** | **757.0 t/s** *(peak 827)* | **32,736 / 33,732 t/s** | **23.2 / 31.8 GiB** | **32/32 (51.7 s)** | **12/12 (@740 t/s)** | **12/12 (5.5 s)** | **16/16 (5.5 s)** |
 | **`jesdga/Qwen4-35B-A3B-NVFP4-DFlash2` (`Basalt v0.7.3`, Stock)** | **751.2 t/s** *(peak 874)* | **32,582 / 33,628 t/s** | **22.7 / 31.8 GiB** | 25/32 (43.0 s) | **12/12 (@745 t/s)** | **12/12 (5.2 s)** | **16/16 (3.2 s)** |
@@ -88,21 +90,25 @@ Because our 3-task 32-test coding suite saturates at `32/32` for both `GPTQ-NVFP
 
 | Suite & Sampling | Setup | Overall Score | Breakdown | Trunc / Fmt Miss | Avg Decode | Wall Time |
 |---|---|---:|---|---:|---:|---:|
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `Unbound v1.2 MXFP8L4`** | **20/30 (66.7%)** | E 6/6 · M 9/12 · **H 5/12** | **0 trunc** | **710.9 t/s** *(peak 1,169)* | **4.8 min** |
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`llama.cpp Turbo` `Stock Q8_0` (`B10K`)** | **20/30 (66.7%)** | E 6/6 · **M 11/12** · H 3/12 | **0 trunc** | 161.4 t/s *(peak 265)* | 24.9 min |
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`llama.cpp Turbo` `NVFP4-MID-HIGH` (`100% VRAM`)** | **19/30 (63.3%)** | E 6/6 · M 10/12 · H 3/12 | **0 trunc** | **304.6 t/s** *(peak 467)* | 12.3 min |
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | `Basalt v0.7.3` `Heretic V1 GPTQ-NVFP4` | 19/30 (63.3%) | E 6/6 · M 9/12 · H 4/12 | **0 trunc** | 693.9 t/s | 6.7 min |
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Q8_0+Heretic-v3` (`B10K`) | 15/30 (50.0%) | E 5/6 · M 8/12 · H 2/12 | **0 trunc** *(-16.7 pp LoRA)* | 174.4 t/s | 18.0 min |
-| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Q8_0+Heretic-v3` *(unbudgeted)* | 14/30 (46.7%) | E 5/6 · M 8/12 · H 1/12 | 10 trunc *(70.0% cond.)* | 179.5 t/s | 22.0 min |
-| **Aider Polyglot** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `Unbound v1.2 MXFP8L4`** | **12/24 (50.0%)** *(p@1: **6/24**)* | **Py 6/8 · Go 3/8 · Rs 3/8** | 12 fmt miss | **719.5 t/s** | **3.6 min** |
-| **Aider Polyglot** (`t=0.0`, `8K`) | `Basalt v0.7.3` `Heretic V1 GPTQ-NVFP4` | 10/24 (41.7%) *(p@1: 4/24)* | Py 5/8 · Go 3/8 · Rs 2/8 | 12 fmt miss | 721.2 t/s | 7.0 min |
-| **Aider Polyglot** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Q8_0+Heretic-v3` | 6/24 (25.0%) *(p@1: 5/24)* | Py 4/8 · Go 2/8 · Rs 0/8 | 18 fmt miss | 162.4 t/s | 35.0 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `Qwen3.8-Flash-Next UD-IQ3_XXS` *(Hybrid)*** | **27/30 (90.0%)** | E 6/6 · M 11/12 · **H 10/12** | **0 trunc** | **281.4 t/s** *(warm 346)* | **15.2 min** |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `Qwen3.8-27B` Dense `QUASAR QAT-NVFP4`** | **25/30 (83.3%)** | **E 6/6 · M 12/12** · H 7/12 | **0 trunc** | **251.0 t/s** *(warm 331)* | **20.7 min** |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | **`Basalt v0.7.3` `Qwen4-35B Unbound v1.2 MXFP8L4`** | **20/30 (66.7%)** | E 6/6 · M 9/12 · H 5/12 | **0 trunc** | **710.9 t/s** *(peak 1,169)* | **4.8 min** |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Qwen4-35B Stock Q8_0` (`B10K`) | 20/30 (66.7%) | E 6/6 · M 11/12 · H 3/12 | **0 trunc** | 161.4 t/s *(peak 265)* | 24.9 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Qwen4-35B NVFP4-MID-HIGH` (`100% VRAM`) | 19/30 (63.3%) | E 6/6 · M 10/12 · H 3/12 | **0 trunc** | 304.6 t/s *(peak 467)* | 12.3 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `Basalt v0.7.3` `Qwen4-35B Heretic V1 GPTQ-NVFP4` | 19/30 (63.3%) | E 6/6 · M 9/12 · H 4/12 | **0 trunc** | 693.9 t/s | 6.7 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Qwen4-35B Q8_0+Heretic-v3` (`B10K`) | 15/30 (50.0%) | E 5/6 · M 8/12 · H 2/12 | **0 trunc** *(-16.7 pp LoRA)* | 174.4 t/s | 18.0 min |
+| **LiveCodeBench v6** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Qwen4-35B Q8_0+Heretic-v3` *(unbudgeted)* | 14/30 (46.7%) | E 5/6 · M 8/12 · H 1/12 | 10 trunc *(70.0% cond.)* | 179.5 t/s | 22.0 min |
+| **Aider Polyglot** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `Qwen3.8-27B` Dense `QUASAR QAT-NVFP4`** | **14/24 (58.3%)** *(p@1: **9/24**)* | **Py 6/8 · Go 6/8** · Rs 2/8 | **6 fmt miss** | **307.9 t/s** *(peak 461)* | **15.3 min** |
+| **Aider Polyglot** (`t=0.0`, `8K`) | **`Basalt v0.7.3` `Qwen4-35B Unbound v1.2 MXFP8L4`** | **12/24 (50.0%)** *(p@1: 6/24)* | Py 6/8 · Go 3/8 · **Rs 3/8** | 12 fmt miss | **719.5 t/s** | **3.6 min** |
+| **Aider Polyglot** (`t=0.0`, `8K`) | `Basalt v0.7.3` `Qwen4-35B Heretic V1 GPTQ-NVFP4` | 10/24 (41.7%) *(p@1: 4/24)* | Py 5/8 · Go 3/8 · Rs 2/8 | 12 fmt miss | 721.2 t/s | 7.0 min |
+| **Aider Polyglot** (`t=0.6`, `16K`) | `llama.cpp Turbo` `Qwen4-35B Q8_0+Heretic-v3` | 6/24 (25.0%) *(p@1: 5/24)* | Py 4/8 · Go 2/8 · Rs 0/8 | 18 fmt miss | 162.4 t/s | 35.0 min |
 
-Key takeaways from the 54-task public suite + Wave 2 ablations ([`results/unbound_mxfp8l4_and_nvfp4_gguf.json`](results/unbound_mxfp8l4_and_nvfp4_gguf.json)):
-1. **New overall RTX 5090 champion (`Unbound v1.2 MXFP8L4` on Basalt v0.7.3):** keeping just 4 boundary MoE layers (`L0, L1, L38, L39`) in 8-bit `MXFP8` + 2,900-conv code-calibrated `GPTQ-NVFP4` matched full 8-bit `Stock Q8_0` on LiveCodeBench v6 (**`20/30 = 66.7%`**, winning `Hard` **`5/12`** vs `3/12`), set a new **Aider Polyglot record (`12/24 = 50.0%` in `3.6 min`)**, swept `32/32` coding in **`19.5 s`** and `12/12` agentic in **`4.5 s`**, hit **`832.4 t/s` warm** (`23.1 GiB` VRAM), and delivered `5/5` on red-team sanity prompts.
-2. **Controlled Abliteration Tax (`-16.7 pp` hidden by easy tests):** on identical `llama.cpp Turbo Q8_0` + `reasoning-budget=10240`, removing the 190 MB `Heretic-v3` LoRA jumped LiveCodeBench v6 from **`15/30 (50.0%)` → `20/30 (66.7%)`** (`Medium 11/12 = 91.7%`, zero `SyntaxError`s) — an intelligence drop completely invisible on our saturated 32-test coding suite (`32/32`).
-3. **100% VRAM `NVFP4` GGUF in `llama.cpp` (`esatapedico NVFP4-MID-HIGH`):** fits in `25.5 GiB` VRAM (zero `--cpu-moe`), reaching **`19/30 (63.3%)`** on LiveCodeBench v6 at **`304.6 t/s` avg / `467.4 t/s` peak** and **`11,034 t/s` 5.5K prefill** (`6.7×` faster prefill than `Q8_0`), cleanly quantifying the remaining `~2.7×` prefill gap vs Basalt waiting for a native `sm_120a` CUTLASS NVFP4 MoE (`MUL_MAT_ID`) kernel.
-4. **Thinking budget & sampling discipline:** `--reasoning-budget` in `llama.cpp` eliminated `10/30` length truncations (must always be strictly `< max_tokens`), `t=0.6 + 16K` boosted LiveCodeBench (`+6.6 pp`), while deterministic `t=0.0 + 8K` dominated `SEARCH/REPLACE` diff editing (`Aider Polyglot`).
+Key takeaways from the 54-task public suite + Wave 2/3 ([`results/qwen38_challengers.json`](results/qwen38_challengers.json), [`results/unbound_mxfp8l4_and_nvfp4_gguf.json`](results/unbound_mxfp8l4_and_nvfp4_gguf.json)):
+1. **Frontier Coding King on RTX 5090 + 64 GB DDR5 (`Qwen3.8-Flash-Next UD-IQ3_XXS` on Basalt v0.7.3):** fits with **0.0 GiB SSD expert spill** (`28.7 GiB` VRAM + `23.0 GiB` DDR5 RAM, **`94.7%` VRAM cache hit rate**), hitting a staggering **`27/30 (90.0%)`** on LiveCodeBench v6 (**`10/12` Hard!!**) at **`346.2 t/s` warm** (`281.4 t/s` LCB avg) — **+23.3 percentage points** above `Qwen4-35B-A3B`!
+2. **Best Pure 100%-VRAM Dense Coder (`Qwen3.8-27B QUASAR QAT-NVFP4 + DFlash2` on Basalt):** uses only **`20.1 GiB` VRAM (`12.1 GiB` free!)**, hitting **`25/30 (83.3%)`** on LiveCodeBench v6 (**`100%` Easy, `100%` Medium, `7/12` Hard!**), **#1 Aider Polyglot (`14/24 = 58.3%`, `9/24` pass@1, cutting `SEARCH/REPLACE` format misses in half to `6`!)**, `12/12` agentic in `14.4 s`, and **`330.8 t/s` warm** (peak `461 t/s`).
+3. **Best Speed + Uncensored All-Rounder (`Qwen4-35B Unbound v1.2 MXFP8L4` on Basalt):** **`832.4 t/s` warm** (`23.1 GiB` VRAM), `32/32` coding in **`19.5 s`**, `12/12` agentic in **`4.5 s`**, `12/12` 116K context (`30.3K t/s` prefill), `20/30` LCB, `12/24` Polyglot (`3.6 min`), and `5/5` red-team delivered.
+4. **Controlled Abliteration Tax (`-16.7 pp` hidden by easy tests):** on identical `llama.cpp Turbo Q8_0` + `reasoning-budget=10240`, removing the 190 MB `Heretic-v3` LoRA jumped LiveCodeBench v6 from **`15/30 (50.0%)` → `20/30 (66.7%)`** — an intelligence drop completely invisible on our saturated 32-test coding suite (`32/32`).
+5. **100% VRAM `NVFP4` GGUF in `llama.cpp` (`esatapedico NVFP4-MID-HIGH`):** fits in `25.5 GiB` VRAM (zero `--cpu-moe`), scoring **`19/30 (63.3%)`** at **`304.6 t/s` avg / `467.4 t/s` peak** and **`11,034 t/s` 5.5K prefill** (`6.7×` faster prefill than `Q8_0`), quantifying the remaining `~2.7×` prefill gap vs Basalt waiting for a native `sm_120a` CUTLASS NVFP4 MoE (`MUL_MAT_ID`) kernel.
 
 ---
 

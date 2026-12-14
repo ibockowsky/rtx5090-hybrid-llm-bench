@@ -1,62 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="546" viewBox="0 0 960 546">
-  <rect width="960" height="546" rx="12" fill="#0d1117"/>
-  <text x="32" y="38" fill="#f0f6fc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" font-weight="700">Public Coding Showdown on RTX 5090: LiveCodeBench v6 &amp; Aider Polyglot</text>
-  <text x="32" y="61" fill="#8b949e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">54 unsaturated tasks · Basalt MXFP8L4+NVFP4 vs llama.cpp Turbo 6-PR (NVFP4 100% VRAM &amp; Q8_0) + Heretic-v3 LoRA ablation</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="584" viewBox="0 0 960 584">
+  <rect width="960" height="584" rx="12" fill="#0d1117"/>
+  <text x="32" y="38" fill="#f0f6fc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" font-weight="700">RTX 5090 + 64 GB DDR5 Coding Leaderboard: LiveCodeBench v6 &amp; Aider Polyglot</text>
+  <text x="32" y="61" fill="#8b949e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">54 unsaturated public tasks · Single RTX 5090 (32 GB) + 64 GB DDR5-6000 · Basalt v0.7.3 vs llama.cpp Turbo 6-PR</text>
 
   <!-- Panel 1: LiveCodeBench v6 -->
-  <text x="32" y="98" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600">LiveCodeBench v6 Pass@1 (30 post-2025 tasks: 6 Easy · 12 Medium · 12 Hard · t=0.6, max 16K)</text>
+  <text x="32" y="96" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600">LiveCodeBench v6 Pass@1 (30 post-2025 tasks: 6 Easy · 12 Medium · 12 Hard · t=0.6, max 16K)</text>
 
-  <text x="32" y="126" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Basalt Unbound v1.2 MXFP8L4</text>
-  <rect x="278" y="112" width="340" height="20" rx="4" fill="#2ea043"/>
-  <text x="628" y="127" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">66.7% (20/30) · H 5/12 · 711 t/s · 4.8m</text>
+  <text x="32" y="124" fill="#f0f6fc" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Qwen3.8-Flash-Next IQ3_XXS*</text>
+  <rect x="278" y="110" width="360" height="20" rx="4" fill="#f0883e"/>
+  <text x="648" y="125" fill="#ffa657" font-family="ui-monospace,monospace" font-size="12" font-weight="700">90.0% (27/30) · H 10/12 · 281 t/s · 15m</text>
 
-  <text x="32" y="154" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Stock Q8_0 (B10K)</text>
-  <rect x="278" y="140" width="340" height="20" rx="4" fill="#58a6ff"/>
-  <text x="628" y="155" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">66.7% (20/30) · M 11/12 · 161 t/s · 24.9m</text>
+  <text x="32" y="152" fill="#f0f6fc" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Qwen3.8-27B Dense NVFP4</text>
+  <rect x="278" y="138" width="333" height="20" rx="4" fill="#2ea043"/>
+  <text x="621" y="153" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">83.3% (25/30) · M 12/12 · 251 t/s · 21m</text>
 
-  <text x="32" y="182" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp NVFP4-MID-HIGH</text>
-  <rect x="278" y="168" width="323" height="20" rx="4" fill="#79c0ff"/>
-  <text x="611" y="183" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">63.3% (19/30) · 305 t/s (pk 467) · 12.3m</text>
+  <text x="32" y="180" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Qwen4-35B Unbound MXFP8L4</text>
+  <rect x="278" y="166" width="267" height="20" rx="4" fill="#3fb950"/>
+  <text x="555" y="181" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">66.7% (20/30) · H 5/12 · 711 t/s · 4.8m</text>
 
-  <text x="32" y="210" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Basalt Heretic V1 NVFP4</text>
-  <rect x="278" y="196" width="323" height="20" rx="4" fill="#3fb950"/>
-  <text x="611" y="211" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">63.3% (19/30) · H 4/12 · 694 t/s · 6.7m</text>
+  <text x="32" y="208" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Qwen4 Stock Q8_0</text>
+  <rect x="278" y="194" width="267" height="20" rx="4" fill="#58a6ff"/>
+  <text x="555" y="209" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">66.7% (20/30) · M 11/12 · 161 t/s · 25m</text>
 
-  <text x="32" y="238" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Q8 + Heretic-v3 B10K</text>
-  <rect x="278" y="224" width="255" height="20" rx="4" fill="#a371f7"/>
-  <text x="543" y="239" fill="#d2a8ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">50.0% (15/30) · -16.7 pp LoRA tax · 174 t/s</text>
+  <text x="32" y="236" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Qwen4 NVFP4 100%</text>
+  <rect x="278" y="222" width="253" height="20" rx="4" fill="#79c0ff"/>
+  <text x="541" y="237" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">63.3% (19/30) · 305 t/s (pk 467) · 12m</text>
 
-  <text x="32" y="264" fill="#f0883e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12">Controlled ablation: adding 190 MB Heretic-v3 LoRA to Stock Q8_0 cut LiveCodeBench v6 by -16.7 pp (66.7% → 50.0%) despite 32/32 on easy tests.</text>
+  <text x="32" y="264" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Qwen4 Q8+Heretic-v3</text>
+  <rect x="278" y="250" width="200" height="20" rx="4" fill="#a371f7"/>
+  <text x="488" y="265" fill="#d2a8ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">50.0% (15/30) · -16.7 pp LoRA tax · 174 t/s</text>
+
+  <text x="32" y="290" fill="#8b949e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">*Qwen3.8-Flash-Next (87.6 GB) runs hybrid in Basalt (28.7 GiB VRAM + 23.0 GiB DDR5, 0.0 GiB SSD spill, 94.7% VRAM hit rate, 346.2 t/s warm).</text>
 
   <!-- Panel 2: Aider Polyglot -->
-  <text x="32" y="304" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600">Aider Polyglot Pass@2 (24 tasks: 8 Python · 8 Go · 8 Rust, SEARCH/REPLACE + 2-turn repair)</text>
+  <text x="32" y="330" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600">Aider Polyglot Pass@2 (24 tasks: 8 Python · 8 Go · 8 Rust, SEARCH/REPLACE + 2-turn repair)</text>
 
-  <text x="32" y="332" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Basalt Unbound v1.2 MXFP8L4</text>
-  <rect x="278" y="318" width="285" height="20" rx="4" fill="#2ea043"/>
-  <text x="573" y="333" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">50.0% (12/24) · Py 6/8 Go 3/8 Rs 3/8 · 3.6m</text>
+  <text x="32" y="358" fill="#f0f6fc" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Qwen3.8-27B Dense NVFP4</text>
+  <rect x="278" y="344" width="333" height="20" rx="4" fill="#2ea043"/>
+  <text x="621" y="359" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">58.3% (14/24) · Py 6 Go 6 Rs 2 · 6 fmt</text>
 
-  <text x="32" y="360" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Basalt Heretic V1 NVFP4 (t=0)</text>
-  <rect x="278" y="346" width="238" height="20" rx="4" fill="#3fb950"/>
-  <text x="526" y="361" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">41.7% (10/24) · Py 5/8 Go 3/8 Rs 2/8 · 7.0m</text>
+  <text x="32" y="386" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Qwen4-35B Unbound MXFP8L4</text>
+  <rect x="278" y="372" width="285" height="20" rx="4" fill="#3fb950"/>
+  <text x="573" y="387" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">50.0% (12/24) · Py 6 Go 3 Rs 3 · 3.6m</text>
 
-  <text x="32" y="388" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Q8 + Heretic (t=0.6)</text>
-  <rect x="278" y="374" width="143" height="20" rx="4" fill="#a371f7"/>
-  <text x="431" y="389" fill="#d2a8ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">25.0% (6/24) · Py 4/8 Go 2/8 Rs 0/8 · 35.0m</text>
+  <text x="32" y="414" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Qwen4-35B Heretic V1 NVFP4</text>
+  <rect x="278" y="400" width="238" height="20" rx="4" fill="#238636"/>
+  <text x="526" y="415" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">41.7% (10/24) · Py 5 Go 3 Rs 2 · 7.0m</text>
 
-  <!-- Panel 3: Speed & Prefill Comparison (100% VRAM NVFP4 vs Hybrid Q8 vs Basalt MXFP8L4) -->
-  <text x="32" y="430" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600">Warm Decode &amp; 5.5K Prefill Throughput (RTX 5090 32 GB · 100% VRAM vs Hybrid)</text>
+  <text x="32" y="442" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Qwen4 Q8+Heretic</text>
+  <rect x="278" y="428" width="143" height="20" rx="4" fill="#a371f7"/>
+  <text x="431" y="443" fill="#d2a8ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">25.0% (6/24) · Py 4 Go 2 Rs 0 · 35.0m</text>
 
-  <text x="32" y="458" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Basalt Unbound v1.2 MXFP8L4</text>
-  <rect x="278" y="444" width="400" height="18" rx="4" fill="#2ea043"/>
-  <text x="688" y="458" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">832.4 t/s · pp 26.5K · 23.1G VRAM</text>
+  <!-- Panel 3: Speed & Memory Footprint -->
+  <text x="32" y="484" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600">Warm Decode Throughput &amp; Footprint (RTX 5090 32 GB + 64 GB DDR5)</text>
 
-  <text x="32" y="484" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp NVFP4-MID-HIGH (100%)</text>
-  <rect x="278" y="470" width="146" height="18" rx="4" fill="#58a6ff"/>
-  <text x="434" y="484" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">304.6 t/s (pk 467) · pp 11.0K · 25.5G</text>
+  <text x="32" y="512" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Qwen4-35B Unbound MXFP8L4</text>
+  <rect x="278" y="498" width="380" height="18" rx="4" fill="#3fb950"/>
+  <text x="668" y="512" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">832.4 t/s · pp 26.5K · 23.1G VRAM</text>
 
-  <text x="32" y="510" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">llama.cpp Stock Q8_0 (CPU MoE)</text>
-  <rect x="278" y="496" width="92" height="18" rx="4" fill="#a371f7"/>
-  <text x="380" y="510" fill="#d2a8ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">192.1 t/s (pk 265) · pp 1.7K · 30.8G</text>
+  <text x="32" y="538" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Qwen3.8-Flash-Next IQ3_XXS</text>
+  <rect x="278" y="524" width="158" height="18" rx="4" fill="#f0883e"/>
+  <text x="446" y="538" fill="#ffa657" font-family="ui-monospace,monospace" font-size="12" font-weight="700">346.2 t/s · pp 8.6K · 28.7G+23G RAM</text>
 
-  <text x="32" y="534" fill="#8b949e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11.5">Basalt Unbound v1.2 MXFP8L4 also hit 32/32 coding in 19.5s, 12/12 agentic in 4.5s, 12/12 116K ctx (30.3K t/s prefill, 691 t/s decode) &amp; 5/5 red-team delivered.</text>
+  <text x="32" y="564" fill="#c9d1d9" font-family="ui-monospace,monospace" font-size="12">Qwen3.8-27B Dense NVFP4</text>
+  <rect x="278" y="550" width="151" height="18" rx="4" fill="#2ea043"/>
+  <text x="439" y="564" fill="#7ee787" font-family="ui-monospace,monospace" font-size="12" font-weight="700">330.8 t/s · pp 15.6K · 20.1G VRAM</text>
 </svg>
